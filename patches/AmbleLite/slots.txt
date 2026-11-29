@@ -625,3 +625,10 @@ cloud.delay.Sync
 cloud.delay.Tone
 cloud.delay.Source
 cloud.delay.AAFilt
+drone.CSend
+sub.CSend
+pad.CSend
+perc1.CSend
+perc2.CSend
+perc3.CSend
+perc4.CSend

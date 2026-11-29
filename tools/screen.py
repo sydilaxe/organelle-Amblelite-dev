@@ -350,7 +350,7 @@ def build(c):
     roadv = road_view(c)
     pulses(c)
     # (the MIX view, after its first frame: only the header and the columns cleared and drawn - its labels stay)
-    shape = f"alview == {VIEW_MIX} && alpage == {M.SHAPE_PAGE}"     # (SHAPE: drawn as a page of knobs)
+    shape = f"alview == {VIEW_MIX} && alpage >= {M.MIX_KNOB_PAGES}"     # (SEND 1, SEND 2, SHAPE: drawn as pages of knobs)
     mixing = f"alpop == 0 && alview == 2 && ({shape}) == 0"
     import vis
     VIS, visv = vis.VIEW_VIS, vis.frame()

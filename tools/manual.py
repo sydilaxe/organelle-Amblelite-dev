@@ -60,7 +60,7 @@ SHAPE_DESC = {
 FUNCS = {
     "al-layerview": ("HOME", "Home: the play view (also from MIX, pattern and roadmap views)."),
     "al-mix": ("MIX", "The MIX view: the knobs set the layers' levels; again: the next mix page (MIX 1, MIX 2, "
-                      "MIX 3, SHAPE). Held: the SHAPE page at once - Filter, Reso, Drive, Blur on the whole sound. "
+                      "MIX 3, SEND 1 and SEND 2 - each layer's send to the cloud - SHAPE). Held: the SHAPE page at once - Filter, Reso, Drive, Blur on the whole sound. "
                       "Its top line shows the CPU (cpu: this second, pk: the highest of the last ten)."),
     "al-patview": ("PATT", "The pattern view (every gate and lane as steps, a playhead under each), then the "
                               "roadmap view, then neither."),
@@ -258,6 +258,13 @@ DESC = {
     "LINES:Rate": "Its step length.",
     "LINES:Voices": "Which voices move: top, inner, all, bass.",
     "LINES:Style": "Neighbour notes or passing notes.",
+    "SEND:SendDr": "How much of the drone the cloud takes: 1 all of it (to start), 0 none - the layer dry.",
+    "SEND:SendSb": "How much of the sub the cloud takes: 1 all of it (to start), 0 none - the layer dry.",
+    "SEND:SendPd": "How much of the pads the cloud takes: 1 all of it (to start), 0 none - the layer dry.",
+    "SEND:SendP1": "How much of the perc1 the cloud takes: 1 all of it (to start), 0 none - the layer dry.",
+    "SEND:SendP2": "How much of the perc2 the cloud takes: 1 all of it (to start), 0 none - the layer dry.",
+    "SEND:SendP3": "How much of the perc3 the cloud takes: 1 all of it (to start), 0 none - the layer dry.",
+    "SEND:SendP4": "How much of the perc4 the cloud takes: 1 all of it (to start), 0 none - the layer dry.",
     "FEEL:Swing": "Swing on the gates and lanes.",
     "FEEL:Feel": "The swing's shape: swing, lilt, drag, limp.",
     "LFO 1:Target": "What the LFO moves: the loaded engine's own parameters first (Table, Bright, Vowel ...), "

@@ -347,6 +347,12 @@ def main():
     rc, r0 = H.rms_db(seg(a, 6.3, 7.3)), H.rms_db(seg(b, 6.3, 7.3))
     check("the cloud grains the layers (and outlives them)", rc > -50 and r0 < -80, f"after the pads left: {rc:.1f} dB with the cloud, {r0:.1f} without")
 
+    # a layer's Send: the pads' at 0 - dry, the cloud takes none of them: silent after they leave; at 1, as above
+    sd = M.S("pad", None, "CSend")
+    _, a = run(cl + [(81, f"al-inset {ci} 1"), (82, f"al-set {sd} 0")], 7.5)
+    rd = H.rms_db(seg(a, 6.3, 7.3))
+    check("a layer's send to the cloud (0: dry)", rd < -80 and rc > -50, f"after the pads left: {rd:.1f} dB with Send 0, {rc:.1f} with 1")
+
     # ---- milestone 4: controllers, MPE, breath, zones
     S_ = M.S
     pr, chans, zones, bend = (S_("g", None, k) for k in ("Profil", "Chans", "Zones", "Bend"))

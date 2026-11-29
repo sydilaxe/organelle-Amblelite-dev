@@ -183,6 +183,17 @@ NOTE_LAYERS = ["drone", "sub", "pad", "perc1", "perc2", "perc3", "perc4"]
 
 
 def layer_controls(layer, engines=()):
+    """the layer's own pages: (front, back) - the engine's pages go between them. Every layer but the cloud: its
+    SEND page first after the engine's - how much of it the cloud takes (1 all, as before; 0 the layer dry), named
+    for the layer (SendDr, SendP1) so a page of them (the MIX view's SEND) reads; added later: last among the
+    slots (late)"""
+    front, back = _layer_controls(layer, engines)
+    if layer != "cloud":
+        back = [("SEND", [Param(f"Send{SHORT[layer]}", 1.0, key="CSend", late=True)])] + back
+    return front, back
+
+
+def _layer_controls(layer, engines=()):
     """the layer's own pages: (front, back) - the engine's pages go between them"""
     perc = kind(layer) == "perc"
     d = LANE_DEFAULT.get(layer)
@@ -417,7 +428,11 @@ SHAPE = [Param("Filter", 0.5), Param("Reso", 0.3), Param("Drive", 0.0), Param("B
 # the MIX view's pages: existing slots (layer, name); SHAPE last (the MIX key held: straight to it)
 MIX_PAGES = [("MIX 1", [("drone", "Level"), ("sub", "Level"), ("pad", "Level"), ("cloud", "Level")]),
              ("MIX 2", [(L, "Level") for L in LANES]), ("MIX 3", [("g", "Volume")]),
+             # (each layer's send to the cloud: shown as a page of knobs, as SHAPE)
+             ("SEND 1", [("drone", "CSend"), ("sub", "CSend"), ("pad", "CSend")]),
+             ("SEND 2", [(L, "CSend") for L in LANES]),
              ("SHAPE", [("g", p.key) for p in SHAPE])]
+MIX_KNOB_PAGES = 3                 # (the MIX view's pages from here on are drawn as knobs: SEND 1, SEND 2, SHAPE)
 SHAPE_PAGE = len(MIX_PAGES) - 1
 
 # ---- Evolve: what moves in each engine, and how far (a weight: the share of the knob's range at Evolve 100 %).
@@ -494,7 +509,8 @@ for L in LAYERS:
     LAYER_PAGES[L] = layer_controls(L, [e for e, _ in engines(L)])
     for _, ps in LAYER_PAGES[L][0] + LAYER_PAGES[L][1]:
         for p in ps:
-            _add((L, None, p.key), p)
+            if not p.late:
+                _add((L, None, p.key), p)
     for e, ps in engines(L):
         for p in ps:
             if not p.late:
@@ -520,8 +536,17 @@ for L in LAYERS:                    # (voice's Source and Breath; the subs boom,
 SLOT_HISTORY.append(len(SLOTS))
 for e, ps in engines("cloud"):      # (the cloud's rhythm and delay)
     for p in ps:
-        if p.late:
+        if p.late and p.key != "AAFilt":
             _add(("cloud", e, p.key), p)
+CLOUD_ENGINE_LAYOUTS = len(SLOT_HISTORY)      # (the layouts from before the cloud's engines: 1 .. this)
+SLOT_HISTORY.append(len(SLOTS))
+_add(("cloud", "delay", "AAFilt"), [p for p in dict(engines("cloud"))["delay"] if p.key == "AAFilt"][0])
+SLOT_HISTORY.append(len(SLOTS))
+for L in LAYERS:                    # (each layer's send to the cloud)
+    for _, ps in LAYER_PAGES[L][0] + LAYER_PAGES[L][1]:
+        for p in ps:
+            if p.late:
+                _add((L, None, p.key), p)
 NSLOTS = len(SLOTS)
 # the engine change (a file from before it: the sub's Engine was 1 of 4; a pad on choir becomes voice) -
 # features.engine_fix, the editor's widen

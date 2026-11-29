@@ -216,7 +216,8 @@ def engine_fix(arr):
             for ei in range(M.CLOUD_OLD_ENGINES, nc) for k in range(4)]
     # (alwold: the layout's place in SLOT_HISTORY, 1 the oldest - the sub and choir fix for those before the engine
     # change (the first three); the cloud's for every older one: its engine grains, its new engines' FAV pages)
-    return [If("alwold >= 1", [T(arr, str(ce), f"0.5/{nc}")] + cfav), If("alwold <= 3", [
+    # (the cloud's fix: only for the layouts from before its engines - a newer one keeps its engine)
+    return [If(f"alwold >= 1 && alwold <= {M.CLOUD_ENGINE_LAYOUTS}", [T(arr, str(ce), f"0.5/{nc}")] + cfav), If("alwold <= 3", [
         T(arr, str(se), f"(min({M.OLD_ENGINES['sub'] - 1}, int({arr}[{se}]*{M.OLD_ENGINES['sub']})) + 0.5)/{ns}"),
         If(f"min({npd - 1}, int({arr}[{pe}]*{npd})) == {M.CHOIR_INDEX}", [
             T(arr, str(pe), f"({M.VOICE_INDEX} + 0.5)/{npd}"), T(arr, str(vo("Source")), "1"),

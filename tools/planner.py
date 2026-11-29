@@ -32,6 +32,7 @@ def engfix():
     cfav = [[M.NSLOTS + 2 * nl + (lc * M.MAXENG + ei) * 4 + k, ks[((lc * M.MAXENG + ei) * M.MAXPAGES) * 4 + k]]
             for ei in range(M.CLOUD_OLD_ENGINES, len(M.engines("cloud"))) for k in range(4)]
     return dict(cloudEng=M.S("cloud", None, "Engine"), nCloud=len(M.engines("cloud")), cloudFav=cfav,
+                cloudLayouts=M.CLOUD_ENGINE_LAYOUTS,
                 subEng=M.S("sub", None, "Engine"), oldSub=M.OLD_ENGINES["sub"], nSub=len(M.engines("sub")),
                 padEng=M.S("pad", None, "Engine"), nPad=len(M.engines("pad")), choir=M.CHOIR_INDEX,
                 voice=M.VOICE_INDEX, src=vo("Source"), vowel=vo("Vowel"), motion=vo("Motion"), breath=vo("Breath"),
@@ -121,7 +122,7 @@ const C = (() => {
   function fixEngines(r, i) {
     const E = D.engfix;
     // (every older layout: the cloud's engine grains - one of one then - its new engines' FAV pages their defaults)
-    r[E.cloudEng] = 0.5 / E.nCloud; E.cloudFav.forEach(([pos, v]) => { r[pos] = v; });
+    if (i < E.cloudLayouts) { r[E.cloudEng] = 0.5 / E.nCloud; E.cloudFav.forEach(([pos, v]) => { r[pos] = v; }); }
     if (i > 2) return r;            // (the sub and choir: only those from before the engine change)
     r[E.subEng] = (Math.min(E.oldSub - 1, Math.floor(r[E.subEng] * E.oldSub)) + 0.5) / E.nSub;
     if (Math.min(E.nPad - 1, Math.floor(r[E.padEng] * E.nPad)) === E.choir) {

@@ -9,7 +9,7 @@ import screen
 import voice
 import wavetables
 import features
-from dsp import mul, add, sub, div, lop
+from dsp import mul, add, sub, div, lop, prm
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "patches", "AmbleLite")
@@ -231,9 +231,10 @@ def mix():
         vis.taps(c, li, L, oL, oR)
         c.c(oL, 0, mL, 0)
         c.c(oR, 0, mR, 0)
-        if L != "cloud":            # (what the cloud records: every other layer, after its level)
-            c.c(oL, 0, c.obj("throw~ al-csrcL"), 0)
-            c.c(oR, 0, c.obj("throw~ al-csrcR"), 0)
+        if L != "cloud":            # (what the cloud records: every other layer, after its level, by its Send)
+            snd = prm(c, M.S(L, None, "CSend"), 50)
+            c.c(mul(c, oL, snd), 0, c.obj("throw~ al-csrcL"), 0)
+            c.c(mul(c, oR, snd), 0, c.obj("throw~ al-csrcR"), 0)
         c.col(200)
     # the audio input's modes (audioin.py), into the master
     c.c(c.obj("catch~ al-input-L"), 0, mL, 0)
