@@ -625,6 +625,20 @@ Sync
 Tone
 Source
 AAFilt
+Lock
+Start
+Lock
+Start
+Lock
+Start
+Lock
+Start
+Lock
+Start
+Lock
+Start
+Lock
+Start
 SendDr
 SendSb
 SendPd
@@ -1797,6 +1811,55 @@ tempo
 layers
 input
 both
+off
+clock
+tempo
+auto
+instant
+1\ bar
+2\ bars
+off
+clock
+tempo
+auto
+instant
+1\ bar
+2\ bars
+off
+clock
+tempo
+auto
+instant
+1\ bar
+2\ bars
+off
+clock
+tempo
+auto
+instant
+1\ bar
+2\ bars
+off
+clock
+tempo
+auto
+instant
+1\ bar
+2\ bars
+off
+clock
+tempo
+auto
+instant
+1\ bar
+2\ bars
+off
+clock
+tempo
+auto
+instant
+1\ bar
+2\ bars
 FAV
 LAYER
 ANALOG\ 1
@@ -1814,6 +1877,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 FM\ 1
@@ -1830,6 +1894,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -1847,6 +1912,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -1863,6 +1929,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -1880,6 +1947,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -1897,6 +1965,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -1914,6 +1983,16 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -2084,6 +2163,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2101,6 +2181,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2118,6 +2199,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2135,6 +2217,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2152,6 +2235,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2169,6 +2253,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2186,6 +2271,16 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -2358,6 +2453,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 FM\ 1
@@ -2375,6 +2471,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 SAWS\ 1
@@ -2392,6 +2489,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 PWM\ 1
@@ -2409,6 +2507,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 WAVE\ 1
@@ -2426,6 +2525,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 VOICE\ 1
@@ -2443,6 +2543,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 PART\ 1
@@ -2459,6 +2560,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2476,6 +2578,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2493,6 +2596,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2510,6 +2614,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2527,6 +2632,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2544,6 +2650,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2561,6 +2668,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2578,6 +2686,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2595,6 +2704,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 FAV
 LAYER
@@ -2613,6 +2723,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 FAV
 LAYER
 BLIP\ 1
@@ -2628,6 +2739,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2645,6 +2757,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -2661,6 +2774,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -2678,6 +2792,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -2695,6 +2810,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -2712,6 +2828,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -2722,268 +2839,6 @@ LOOP
 -
 -
 -
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
--
-FAV
-LAYER
-BLIP\ 1
-BLIP\ 2
-SEND
-HIT
-RHYTHM
-MOTION
-MOTIF
-FEEL
-LFO\ 1
-LFO\ 2
-BREATH
-EVOLVE
-LOOP
--
--
-FAV
-LAYER
-LPG\ 1
-LPG\ 2
-SEND
-HIT
-RHYTHM
-MOTION
-MOTIF
-FEEL
-LFO\ 1
-LFO\ 2
-BREATH
-EVOLVE
-LOOP
--
--
-FAV
-LAYER
-BOWL\ 1
-SEND
-HIT
-RHYTHM
-MOTION
-MOTIF
-FEEL
-LFO\ 1
-LFO\ 2
-BREATH
-EVOLVE
-LOOP
--
--
--
-FAV
-LAYER
-WOOD\ 1
-SEND
-HIT
-RHYTHM
-MOTION
-MOTIF
-FEEL
-LFO\ 1
-LFO\ 2
-BREATH
-EVOLVE
-LOOP
--
--
--
-FAV
-LAYER
-METAL\ 1
-SEND
-HIT
-RHYTHM
-MOTION
-MOTIF
-FEEL
-LFO\ 1
-LFO\ 2
-BREATH
-EVOLVE
-LOOP
--
--
--
-FAV
-LAYER
-WAVE\ 1
-SEND
-HIT
-RHYTHM
-MOTION
-MOTIF
-FEEL
-LFO\ 1
-LFO\ 2
-BREATH
-EVOLVE
-LOOP
 -
 -
 -
@@ -3172,6 +3027,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -3189,6 +3045,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -3205,6 +3062,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -3222,6 +3080,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -3239,6 +3098,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -3256,6 +3116,17 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -3444,6 +3315,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -3461,6 +3333,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 FAV
@@ -3477,6 +3350,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -3494,6 +3368,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -3511,6 +3386,7 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
 -
 -
 -
@@ -3528,6 +3404,305 @@ LFO\ 2
 BREATH
 EVOLVE
 LOOP
+LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+FAV
+LAYER
+BLIP\ 1
+BLIP\ 2
+SEND
+HIT
+RHYTHM
+MOTION
+MOTIF
+FEEL
+LFO\ 1
+LFO\ 2
+BREATH
+EVOLVE
+LOOP
+LOOP\ 2
+-
+-
+FAV
+LAYER
+LPG\ 1
+LPG\ 2
+SEND
+HIT
+RHYTHM
+MOTION
+MOTIF
+FEEL
+LFO\ 1
+LFO\ 2
+BREATH
+EVOLVE
+LOOP
+LOOP\ 2
+-
+-
+FAV
+LAYER
+BOWL\ 1
+SEND
+HIT
+RHYTHM
+MOTION
+MOTIF
+FEEL
+LFO\ 1
+LFO\ 2
+BREATH
+EVOLVE
+LOOP
+LOOP\ 2
+-
+-
+-
+FAV
+LAYER
+WOOD\ 1
+SEND
+HIT
+RHYTHM
+MOTION
+MOTIF
+FEEL
+LFO\ 1
+LFO\ 2
+BREATH
+EVOLVE
+LOOP
+LOOP\ 2
+-
+-
+-
+FAV
+LAYER
+METAL\ 1
+SEND
+HIT
+RHYTHM
+MOTION
+MOTIF
+FEEL
+LFO\ 1
+LFO\ 2
+BREATH
+EVOLVE
+LOOP
+LOOP\ 2
+-
+-
+-
+FAV
+LAYER
+WAVE\ 1
+SEND
+HIT
+RHYTHM
+MOTION
+MOTIF
+FEEL
+LFO\ 1
+LFO\ 2
+BREATH
+EVOLVE
+LOOP
+LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -3718,6 +3893,7 @@ EVOLVE
 -
 -
 -
+-
 FAV
 LAYER
 RHYTHM\ 1
@@ -3735,6 +3911,7 @@ EVOLVE
 -
 -
 -
+-
 FAV
 LAYER
 DELAY\ 1
@@ -3744,6 +3921,20 @@ LFO\ 1
 LFO\ 2
 BREATH
 EVOLVE
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -4245,12 +4436,44 @@ SECTN
 -
 -
 -
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 MIX\ 1
 MIX\ 2
 MIX\ 3
 SEND\ 1
 SEND\ 2
 SHAPE
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -4837,6 +5060,7 @@ B6/9
 15/1
 16/1
 17/1
+18/1
 1/2
 2/2
 3/2
@@ -4854,6 +5078,7 @@ B6/9
 15/2
 16/2
 17/2
+18/2
 1/3
 2/3
 3/3
@@ -4871,6 +5096,7 @@ B6/9
 15/3
 16/3
 17/3
+18/3
 1/4
 2/4
 3/4
@@ -4888,6 +5114,7 @@ B6/9
 15/4
 16/4
 17/4
+18/4
 1/5
 2/5
 3/5
@@ -4905,6 +5132,7 @@ B6/9
 15/5
 16/5
 17/5
+18/5
 1/6
 2/6
 3/6
@@ -4922,6 +5150,7 @@ B6/9
 15/6
 16/6
 17/6
+18/6
 1/7
 2/7
 3/7
@@ -4939,6 +5168,7 @@ B6/9
 15/7
 16/7
 17/7
+18/7
 1/8
 2/8
 3/8
@@ -4956,6 +5186,7 @@ B6/9
 15/8
 16/8
 17/8
+18/8
 1/9
 2/9
 3/9
@@ -4973,6 +5204,7 @@ B6/9
 15/9
 16/9
 17/9
+18/9
 1/10
 2/10
 3/10
@@ -4990,6 +5222,7 @@ B6/9
 15/10
 16/10
 17/10
+18/10
 1/11
 2/11
 3/11
@@ -5007,6 +5240,7 @@ B6/9
 15/11
 16/11
 17/11
+18/11
 1/12
 2/12
 3/12
@@ -5024,6 +5258,7 @@ B6/9
 15/12
 16/12
 17/12
+18/12
 1/13
 2/13
 3/13
@@ -5041,6 +5276,7 @@ B6/9
 15/13
 16/13
 17/13
+18/13
 1/14
 2/14
 3/14
@@ -5058,6 +5294,7 @@ B6/9
 15/14
 16/14
 17/14
+18/14
 1/15
 2/15
 3/15
@@ -5075,6 +5312,7 @@ B6/9
 15/15
 16/15
 17/15
+18/15
 1/16
 2/16
 3/16
@@ -5092,6 +5330,7 @@ B6/9
 15/16
 16/16
 17/16
+18/16
 1/17
 2/17
 3/17
@@ -5109,6 +5348,25 @@ B6/9
 15/17
 16/17
 17/17
+18/17
+1/18
+2/18
+3/18
+4/18
+5/18
+6/18
+7/18
+8/18
+9/18
+10/18
+11/18
+12/18
+13/18
+14/18
+15/18
+16/18
+17/18
+18/18
 +
 GLOBAL
 off
@@ -5142,6 +5400,8 @@ HOLD
 CAPTURED
 FULL
 NO\ ROAD
+LOCKED
+TEMPO
 +
 R
 P
