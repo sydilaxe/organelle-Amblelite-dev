@@ -639,3 +639,10 @@ perc3.Lock
 perc3.LpStrt
 perc4.Lock
 perc4.LpStrt
+drone.CSend
+sub.CSend
+pad.CSend
+perc1.CSend
+perc2.CSend
+perc3.CSend
+perc4.CSend

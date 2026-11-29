@@ -96,7 +96,9 @@ def tables(c):
     for li, L in enumerate(LAYERS):
         for ei, (e, ps) in enumerate(M.engines(L)):
             nep[li * MAXENG + ei] = len(ps)
-    rows = dict(alnep=nep, albrT=[S(L, None, "BTgt") for L in LAYERS], albrD=[S(L, None, "BDep") for L in LAYERS],
+    # (each layer's first engine page: after FAV and its own front pages - LAYER, and SEND but on the cloud)
+    efp = [1 + len(M.LAYER_PAGES[L][0]) for L in LAYERS]
+    rows = dict(alefp=efp, alnep=nep, albrT=[S(L, None, "BTgt") for L in LAYERS], albrD=[S(L, None, "BDep") for L in LAYERS],
                 alznL=[S(L, None, "ZnLo") for L in LAYERS], alznH=[S(L, None, "ZnHi") for L in LAYERS])
     for name, vals in rows.items():
         c.obj(f"array define {name} {len(vals)}")
@@ -318,11 +320,11 @@ def ccs(c):
            [SendL("al-set", [_pick([S(L, None, 'Level') for L in LAYERS], "alarg - 1"), "alcv2/127"])]),
         If(f"alact == {ACTIONS.index('breath') + 1}", [SendL("al-breath", ["alcv2/127"])]),
         If(f"alact == {ACTIONS.index('param') + 1} && alarg >= 0", [SendL("al-set", ["alarg", "alcv2/127"])]),
-        # (an engine's k-th parameter: its pages come after FAV and LAYER, four a page)
+        # (an engine's k-th parameter: its pages come after FAV and the layer's front pages, four a page)
         If(f"alact == {ACTIONS.index('engp') + 1} && alarg >= 11 && alarg <= {NL}8 && alarg % 10 >= 1 && "
            f"alarg % 10 <= alnep[(int(alarg/10) - 1)*{MAXENG} + aleng[int(alarg/10) - 1]]", [
-            V("alpl", f"alks[(((int(alarg/10) - 1)*{MAXENG} + aleng[int(alarg/10) - 1])*{MAXPAGES} + 2 + "
-                      f"int((alarg % 10 - 1)/4))*4 + (alarg % 10 - 1) % 4]"),
+            V("alpl", f"alks[(((int(alarg/10) - 1)*{MAXENG} + aleng[int(alarg/10) - 1])*{MAXPAGES} + "
+                      f"alefp[int(alarg/10) - 1] + int((alarg % 10 - 1)/4))*4 + (alarg % 10 - 1) % 4]"),
             If("alpl >= 0", [SendL("al-set", ["alpl", "alcv2/127"])])]),
         # the buttons act on a press (64 and up)
         If("alcv2 >= 64", [
