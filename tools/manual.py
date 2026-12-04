@@ -82,6 +82,8 @@ FUNCS = {
                          "the sub its waveform along the bottom, the pads a Lissajous of their sides, the cloud points "
                          "rings sent out from the drone's shape; each lane's hit a rock falling into water, a spreading ring. "
                          "Aux tap: home."),
+    "al-looper": ("LOOPER", "The LOOPER page: the looper's settings for every layer - RecAt (instant: recording "
+                            "starts at the press) and Quant."),
     "al-panic": ("PANIC", "Panic: a cinematic fade - everything plays on as it sinks away over 8 s, evenly in loudness, "
                           "then the clock stops and every note is released (latched ones too); silent - the cloud too - "
                           "until Start. Pressed again while it fades: the rest of the fade at once (0.4 s). Loops are kept."),
@@ -236,7 +238,8 @@ DESC = {
     "ENV:Attack": "Envelope for the notes you play: attack, 1 ms .. 8 s.",
     "ENV:Decay": "Decay to the sustain level, 5 ms .. 15 s.",
     "ENV:Sustn": "Sustain level.",
-    "ENV:Releas": "Release after the note ends, 5 ms .. 20 s (FadeBy env: how the layer leaves).",
+    "ENV:Releas": "Release after the note ends, 5 ms .. 20 s (FadeBy env: how the layer leaves). Live: turned while a "
+                  "note releases (or moved by an LFO), the fade follows at once.",
     "GATENV:Attack": "The gate's own envelope (its hits, apart from the notes you play): attack.",
     "GATENV:Decay": "The gate envelope's decay.",
     "GATENV:Sustn": "The gate envelope's sustain level.",
@@ -295,7 +298,8 @@ DESC = {
     "LOOP 2:Start": "When an armed loop starts recording: auto - the next bar line (a free loop: your first note); "
                     "instant - at the press; 1 bar / 2 bars - after a count-in of at least that many whole bars, "
                     "the beats left counting down on the screen.",
-    "HIT:Decay": "How long each strike rings.",
+    "HIT:Decay": "How long each strike rings. Live: turned (or moved by an LFO) while hits ring, they fall away at "
+                 "the new decay.",
     "HIT:Velo": "How much the strikes' loudness varies.",
     "HIT:Octave": "The lane's octave.",
     "HIT:Pitch": "Where its notes come from: the chord up, down, up-down, root, fifth, the scale up / down, the "
@@ -342,6 +346,8 @@ DESC = {
     "g:MIDI:LastCC": "The last CC number that came in (to find what a controller sends).",
     "g:MIDI 2:Bend": "Pitch bend range in semitones.",
     "g:MIDI 2:Press": "MPE pressure: off, a note's level (expr), or the breath.",
+    "g:LOOPER:RecAt": "When an armed loop starts recording, for every layer: layer - each layer's own Start (LOOP 2); auto - the next bar line (a free loop: your first note); instant - at the press; 1 bar / 2 bars - after a count-in. Aux + GLOB opens this page.",
+    "g:LOOPER:Quant": "The loops' timing for every layer: layer - each layer's own Quant (LOOP); off, 1/16, 1/8, 1/8T, 1/4.",
     "g:MIDI 2:NoteOt": "Notes out (off / on): every note the layers play goes out to MIDI, each layer on its own channel - 2 drone, 3 sub, 4 pads, 5-8 the lanes (the cloud has no notes). The drone, sub and pads as their gates open and close (a new chord under an open gate: the old note off, the new one on); the lanes as they are struck. A controller that echoes notes back (MIDI thru) would play them again: turn its thru off.",
     "g:PERFRM:Evolve": "The master Evolve: scales every layer's.",
     "g:PERFRM:Morph": "How long a recalled snapshot glides (0: at once).",
@@ -658,7 +664,9 @@ def story():
     shots = [("1-play", "Play view (home): key, mode, tempo, RUN / STOP (RUN*: changed since the snapshot); the "
                         "chord now and next. With a roadmap: the section (n / count), the time left counting down "
                         "and the piece's whole length, and the roadmap as a strip - a box a section, as wide as its "
-                        "bars, the playing one filled, a playhead moving through it. Then a sign a layer, filled when "
+                        "bars, the playing one filled, a playhead moving through it. Without one: the bar and beat, how many "
+                        "layers are in and loops going, and the bar's four beats as a strip, the playing one filled. "
+                        "Then a sign a layer, filled when "
                         "it is in, an outline when out: the drone a triangle, the sub a wave, the pads a figure of "
                         "eight, the lanes a ring (bigger when in) with its stone, the dot, lit as it plays, the cloud a square; under each its letter (the shown "
                         "layer's inverted) and a loop's state beside it (R recording, P playing, O overdub, s "
@@ -743,7 +751,7 @@ def story():
           P("<b>Top F</b> (aux + top F in notes mode) is the shown layer's looper. Each layer has its own, with its "
             "own length - loops of different lengths drift against each other."),
           table([["", "Press", "Then"],
-                 ["Arm", "the first press", "it starts as Start (LOOP 2) says - auto: on the next bar (Len free: on "
+                 ["Arm", "the first press", "it starts as RecAt (LOOPER) or Start (LOOP 2) says - auto: on the next bar (Len free: on "
                                             "your first note); instant: at once; 1 bar / 2 bars: after a count-in, the "
                                             "beats left on the screen. A second press starts it at once, even with "
                                             "nothing played - a blank loop"],
@@ -765,7 +773,9 @@ def story():
             "play. A lane's Patt (MOTION page) or a gate's Gate turns to 'tapped'; euclid / on goes back, keeping "
             "it. Tapped rhythms rotate, swing and phase, and are kept in snapshots and pieces."),
           P("Loop settings (each layer's LOOP page): Len, Quant, Follow (the loop moves with the chord story, or "
-            "stays exact), Vel; LOOP 2: Lock, Start. With MIDI Zones on, the loop key records every zoned layer at once, "
+            "stays exact), Vel; LOOP 2: Lock, Start. The LOOPER page (<b>aux + GLOB</b>) sets RecAt and Quant for "
+            "every layer at once - RecAt instant: recording starts the moment you press; 'layer' leaves each layer "
+            "its own. With MIDI Zones on, the loop key records every zoned layer at once, "
             "and their breath."),
           P("<b>Free loops</b> (Len free): the loop keeps its own clock, so it needs no transport. Arm it with the "
             "transport stopped and nothing else starts: your first note starts the recording, the next press closes "

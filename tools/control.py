@@ -14,6 +14,7 @@ FIRST_LANE = LAYERS.index(LANES[0])
 VIEW_LAYER, VIEW_GLOBAL, VIEW_MIX = 0, 1, 2
 SECTN_PAGE = [n for n, _ in M.GLOBAL_PAGES].index("SECTN")
 PIECE_PAGE = [n for n, _ in M.GLOBAL_PAGES].index("PIECE")
+LOOPER_PAGE = [n for n, _ in M.GLOBAL_PAGES].index("LOOPER")
 MODE_SLOT, SCALE_SLOT = S("g", None, "Mode"), S("g", None, "Scale")
 PANIC_MS = 8000              # the panic's fade
 IN_AT_START = ("drone", "sub", "pad", "perc1")      # the layers in when the patch loads (the others out)
@@ -334,6 +335,9 @@ def pages(c):
     layer_switches(c)
     proc(c, "al-global", [V("alstick", "1"), If(f"alview == {VIEW_GLOBAL}", [V("alpage", f"(alpage + 1) % {len(M.GLOBAL_PAGES)}")],
                              [V("alview", str(VIEW_GLOBAL)), V("alpage", "0")]), Call("al-pickreset"), Call("al-popup")])
+    # (aux + GLOB: the LOOPER page - the looper's settings for every layer - straight away)
+    proc(c, "al-looper", [V("alstick", "1"), V("alview", str(VIEW_GLOBAL)), V("alpage", str(LOOPER_PAGE)),
+                          Call("al-pickreset"), Call("al-popup")])
     proc(c, "al-mix", [V("alstick", "0"), If(f"alview == {VIEW_MIX}", [V("alpage", f"(alpage + 1) % {len(M.MIX_PAGES)}")],
                           [V("alview", str(VIEW_MIX)), V("alpage", "0")]), V("alpop", "0"), Call("al-pickreset")])
     # (the MIX key held, or a controller's 'shape': the SHAPE page - the whole sound at once)
@@ -381,7 +385,8 @@ AUX_KEYS = {**{k: f"al-sel-{L}" for k, L in LAYER_KEYS.items()}, KEY["notes"]: "
             KEY["start"]: "al-startstop", KEY["pgprev"]: "al-pgprev", KEY["pgnext"]: "al-pgnext",
             KEY["loop"]: "al-loop", KEY["loopstop"]: "al-taprec", KEY["loopclear"]: "al-loopclear",
             KEY["chordprev"]: "al-ownclear", KEY["chordnext"]: "al-sugaccept", KEY["latch"]: "al-rgen",
-            KEY["clear"]: "al-rnext", KEY["pattern"]: "al-rhold", KEY["home"]: "al-vis", KEY["mix"]: "al-panic"}
+            KEY["clear"]: "al-rnext", KEY["pattern"]: "al-rhold", KEY["home"]: "al-vis", KEY["mix"]: "al-panic",
+            KEY["glob"]: "al-looper"}
 
 
 def rec_any():
@@ -607,6 +612,8 @@ def transport(c):
         # (only their zones: screen.zones - not a whole frame)
         If(f"alview == 0 && alpop == 0 && alpatv == 0", [
             If("altick % 8 == 4 && alrn > 0", [V("alzrd", "1"), Send("al-playdraw")]),
+            # (no roadmap shown: the play view's bar and beats - screen.build - on each beat)
+            If(f"altick % 8 == 0 && (alrn == 0 || {opt(S('g', None, 'Road'))} == 0)", [V("alzrd", "1"), Send("al-playdraw")]),
             If("altick % 4 == 0", [If(f"allps[{i}] > 0", [V("alzlp", "1"), Send("al-playdraw"),
                                                           If(f"allps[{i}] == 1 || allps[{i}] == 3", [T("alpdf", str(i), "1")])])
                                    for i in range(len(M.NOTE_LAYERS))])]),

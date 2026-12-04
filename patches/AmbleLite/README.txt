@@ -47,6 +47,7 @@ AUX held + key
   low F    show the PERC1 pages
   low F#   hold the roadmap's section (again: let it go)
   low G    show the PERC2 pages
+  low G#   the LOOPER page: RecAt (instant: recording at the press) and Quant for every layer
   low A    show the PERC3 pages
   low A#   notes mode: the Organelle keys play the shown layer (again: back to functions)
   low B    show the PERC4 pages

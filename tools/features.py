@@ -504,7 +504,8 @@ def lock(c):
                        V("alltp", f"max({tp.lo}, min({tp.hi}, int(240000*allnb/allfd + 0.5)))"),
                        SendL("al-set", [str(tempo), f"(alltp - {tp.lo})/{tp.hi - tp.lo}"])]),
         V("allcl", f"allnb*{BAR}"), V("allsc", "allcl/allfl"),
-        V("allqq", pick(M.QUANT_CLOCKS, opt_layer("Quant", nq))),
+        V("allqq", pick([1] + M.QUANT_CLOCKS, f"if({opt(S('g', None, 'QntAll'))} > 0, {opt(S('g', None, 'QntAll'))}, "
+                                                f"1 + {opt_layer('Quant', nq)})")),
         # the events: moved, quantised; those past the end round to the start (then they go first: rotated)
         V("allwr", "0"),
         Loop("allpc[allx]", "alli", [
@@ -553,7 +554,10 @@ def looper(c):
         c.c((up, 0), 0, c.obj(f"v allrn{li}"), 0)
         c.c(c.to((r, 1), "t b"), 0, c.obj(f"s al-lrec{li}"), 0)
         # (a free loop: its own clock, and no Quant - Lock quantises it, when it locks)
-        q = f"if(allpf[{li}], 1, {pick(M.QUANT_CLOCKS, opt(p(L, 'Quant')))})"
+        # (the LOOPER page's Quant over the layer's own, unless 'layer')
+        qa = opt(S('g', None, 'QntAll'))
+        own = opt(p(L, "Quant"))
+        q = f"if(allpf[{li}], 1, {pick([1] + M.QUANT_CLOCKS, f'if({qa} > 0, {qa}, 1 + {own})')})"
         tq = f"(int(({ck(li)} - allp0[{li}])/{q} + 0.5)*{q})"
         tm = f"if(allpl[{li}] > 0, {tq} % allpl[{li}], {tq})"
         base = f"{li}*{MAXEV}"
@@ -599,7 +603,10 @@ def looper(c):
         If("allps[allx] == 0", [T("allps", "allx", "5"), T("allpc", "allx", "0"), T("allpl", "allx", f"{lb}*{BAR}"),
                                 T("allpi", "allx", "0"), T("allpd", "allx", "-1"),
                                 # (Start: auto -1 - the bar line, a free loop's first note; else the tick it starts at)
-                                V("allsn", opt_layer("LpStrt", len(M.LOOP_STARTS))),
+                                # (the LOOPER page's RecAt over the layer's own Start, unless 'layer')
+                                V("allsn", f"if({opt(S('g', None, 'RecAt'), len(M.LOOP_STARTS) + 1)} > 0, "
+                                           f"{opt(S('g', None, 'RecAt'), len(M.LOOP_STARTS) + 1)} - 1, "
+                                           f"{opt_layer('LpStrt', len(M.LOOP_STARTS))})"),
                                 T("allpa", "allx", f"if(allsn == 0, -1, if(allsn == 1, {ck('allx')}, if(allpf[allx], "
                                                    f"alfc + int((allsn - 1)*240000/({num(S('g', None, 'Tempo'))}*{FREE_MS}) + 0.5), "
                                                    f"int((max(0, alc24) + (allsn - 1)*{BAR} + {BAR - 1})/{BAR})*{BAR})))")]

@@ -646,3 +646,5 @@ perc1.CSend
 perc2.CSend
 perc3.CSend
 perc4.CSend
+g.RecAt
+g.QntAll

@@ -303,7 +303,17 @@ def build(c):
                [SendL(OSC, ["int(alrsw*127/alrtot)", "max(2, int(alrsL[alri]*127/alrtot) + 1)"],
                       f"/oled/gBox 3 $1 {ROAD_Y} $2 {ROAD_H} 1")]),
             V("alrsw", "alrsw + alrsL[alri]")]),
-        SendL(OSC, ["min(126, int(alrt*127/alrtot))"], f"/oled/gInvertArea 3 $1 {ROAD_Y + 2} 2 {ROAD_H - 4}")])]
+        SendL(OSC, ["min(126, int(alrt*127/alrtot))"], f"/oled/gInvertArea 3 $1 {ROAD_Y + 2} 2 {ROAD_H - 4}")],
+        # no roadmap: where the piece is - the bar and beat, how many layers are in and loops going - and the bar's
+        # four beats as a strip, the one playing filled (each beat: the zone alone - zones)
+        [If("altick >= 0", [SendL(OSC, ["int(altick/32) + 1", "int(altick/8) % 4 + 1"],
+                                   f"/oled/gPrintln 3 0 {INFO_Y} 8 1 bar $1.$2")]),
+         SendL(OSC, [" + ".join(f"alin[{li}]" for li in range(len(LAYERS))),
+                     " + ".join(f"(allps[{li}] >= 1 && allps[{li}] <= 3)" for li in range(len(M.NOTE_LAYERS)))],
+               f"/oled/gPrintln 3 62 {INFO_Y} 8 1 in$1 loop$2"),
+         Loop("4", "alri", [If("alrun && altick >= 0 && int(altick/8) % 4 == alri",
+                               [SendL(OSC, ["alri*32"], f"/oled/gFillArea 3 $1 {ROAD_Y} 30 {ROAD_H} 1")],
+                               [SendL(OSC, ["alri*32"], f"/oled/gBox 3 $1 {ROAD_Y} 30 {ROAD_H} 1")])])])]
     play += road_steps
     zones(c, road_steps)
     # the MIDI-in light: a small square at the bottom right, on while a MIDI note is held (and 150 ms after each)
