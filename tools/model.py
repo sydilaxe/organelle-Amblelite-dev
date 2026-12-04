@@ -429,7 +429,12 @@ GLOBAL_PAGES = [("MAIN", [Param("Key", 0, opts=NOTE_NAMES), Param("Tempo", 84, l
                 ("ROAD 2", [Param("Road", 0, opts=["off", "guide", "auto"]), Param("Varia", 0, lo=0, hi=15)]),
                 ("SECTN", [Param("Sect", 1, lo=1, hi=MAXSEC), Param("Bars", 16, lo=4, hi=64, key="SBars"),
                            Param("Story", 0, opts=[n for n, _, _ in STORIES], key="SStory"),
-                           Param("Role", 0, opts=ROLES, key="SRole")])]
+                           Param("Role", 0, opts=ROLES, key="SRole")]),
+                # the looper, for every layer at once (aux + GLOB opens it): RecAt - when an armed loop starts
+                # recording (layer: each layer's own LOOP 2 Start; instant: at the press), Quant - the loops' timing
+                # (layer: each layer's own). Added later: late 5
+                ("LOOPER", [Param("RecAt", 0, opts=["layer"] + LOOP_STARTS, key="RecAt", late=5),
+                            Param("Quant", 0, opts=["layer"] + QUANTS, key="QntAll", late=5)])]
 # SHAPE: the whole sound at once, on the master (gen.master_shape) - Filter (low-pass left of the middle, neutral at
 # it, high-pass right of it: a DJ filter), its Reso, Drive (saturation), Blur (a diffuse smear). Their slots come after every other
 # slot (SLOTS), so snapshots and pieces saved before them still load (features.widened)
@@ -533,7 +538,7 @@ for p in SHAPE:
 SLOT_HISTORY.append(len(SLOTS))
 for _, ps in GLOBAL_PAGES:          # (NoteOut)
     for p in ps:
-        if isinstance(p, Param) and p.late:
+        if isinstance(p, Param) and p.late is True:
             _add(("g", None, p.key), p)
 SLOT_HISTORY.append(len(SLOTS))
 for L in LAYERS:                    # (voice's Source and Breath; the subs boom, reese, dub)
@@ -566,6 +571,11 @@ for L in LAYERS:                    # (each layer's send to the cloud)
         for p in ps:
             if p.late == 4:
                 _add((L, None, p.key), p)
+SLOT_HISTORY.append(len(SLOTS))
+for _, ps in GLOBAL_PAGES:          # (the LOOPER page)
+    for p in ps:
+        if isinstance(p, Param) and p.late == 5:
+            _add(("g", None, p.key), p)
 NSLOTS = len(SLOTS)
 # the engine change (a file from before it: the sub's Engine was 1 of 4; a pad on choir becomes voice) -
 # features.engine_fix, the editor's widen

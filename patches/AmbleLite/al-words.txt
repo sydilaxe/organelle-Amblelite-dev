@@ -646,6 +646,8 @@ SendP1
 SendP2
 SendP3
 SendP4
+RecAt
+Quant
 C
 C#
 D
@@ -1860,6 +1862,17 @@ auto
 instant
 1\ bar
 2\ bars
+layer
+auto
+instant
+1\ bar
+2\ bars
+layer
+off
+1/16
+1/8
+1/8T
+1/4
 FAV
 LAYER
 ANALOG\ 1
@@ -4178,7 +4191,7 @@ HARMNY
 ROAD
 ROAD\ 2
 SECTN
--
+LOOPER
 -
 -
 -

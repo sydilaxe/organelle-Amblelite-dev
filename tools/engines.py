@@ -423,6 +423,17 @@ def _env(s, up, amp, att, dec, sq=True):
     # (from 0 at each strike: a voice struck again while it rings has just been faded out - voice.py - so its new
     # envelope starts clean)
     e = s.ch(s.m(pk, f"0, $1 {att}, 0 $2 {att}"), "vline~")
+    if "$f3" in dec and getattr(s, "live", None) is not None:
+        # live Decay: 'live u dec' (u: how much of the decay has passed, in decays - voice.py) re-ramps the fall from
+        # where it is to 0 over what is left of it at the new decay: (df - u) x dec, df this envelope's share of the
+        # layer's decay (set at the strike). A ramp from the current value: no step, no click
+        df = s.obj(f"expr ({dec})/max($f3, 1)")
+        for i in (2, 1, 0):
+            s.c((up, i), 0, df, i)
+        lx = s.obj("expr ($f3 - $f1)*$f2")
+        s.c(df, 0, lx, 2)
+        s.c(s.live, 0, lx, 0)
+        s.c(s.m(s.to(lx, "moses 1"), "0 $1", ao=1), 0, e, 0)
     return mul(s, e, e) if sq else e
 
 

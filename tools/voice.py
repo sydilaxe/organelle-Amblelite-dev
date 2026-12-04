@@ -56,8 +56,10 @@ def voice(L):
         v.c(pk, 0, held, 1)
         v.c(v.ch(pk, "t b", "delay 5"), 0, held, 0)
         st = v.to(held, "t b l")
-        v.c((st, 1), 0, v.obj("s $0-strike"), 0)
+        sstrike = v.obj("s $0-strike")
+        v.c((st, 1), 0, sstrike, 0)
         v.c(v.m((st, 0), "1"), 0, dk, 0)
+        _live_decay(v, L, st, on, sstrike)
     else:
         n = v.ch(v.recv(f"al-{L}-n"), "route $1")
         v.c(v.m(n, "$1 $2"), 0, v.obj("s $0-pitch"), 0)
@@ -73,10 +75,12 @@ def voice(L):
         rx = v.obj(f"expr if($f2, {env_ms()['R'].format(f'alpe[{GR}]')}, {env_ms()['R'].format(f'alpe[{R}]')})")
         v.c((gu, 1), 0, rx, 1)
         v.c((rel, 0), 0, rx, 0)
-        v.c(v.m(rx, "0 $1"), 0, v.obj("s $0-env"), 0)
+        senv = v.obj("s $0-env")
+        v.c(v.m(rx, "0 $1"), 0, senv, 0)
         v.c(v.to(rx, "+ 150"), 0, on, 0)
         # attack: switch on, then up to the velocity over A, then down to the sustain over D
         att = v.to((sel, 1), "t f b b")
+        _live_release(v, L, gu, rx, att, on, senv)
         v.c(v.m((att, 2), "stop"), 0, on, 0)
         v.c(v.m((att, 1), "1"), 0, swo, 0)
         ax = v.obj(f"expr sqrt($f1); if($f2, {env_ms()['A'].format(f'alpe[{GA}]')}, {env_ms()['A'].format(f'alpe[{A}]')}); "
@@ -177,6 +181,83 @@ def voice(L):
     d.c(oL, 0, d.obj(f"throw~ al-{L}-L"), 0)
     d.c(oR, 0, d.obj(f"throw~ al-{L}-R"), 0)
     return v
+
+
+def _live_decay(v, L, st, on, sstrike):
+    """live Decay: while a hit rings, a move of the lane's Decay (a knob, an LFO, Evolve) acts on it. u counts how
+    much of the decay has passed (in decays: 1 = all of it), added up at each move at the decay it had till then; the
+    engine re-ramps each envelope to 0 over what is left at the new decay ('live u dec': engines._env) and the voice's
+    DSP switches off after that. Control rate only, and only to the playing engine (through its spigot: voice())."""
+    tm, t0 = v.obj("timer"), v.obj("timer")
+    # (the state lives in the expr's cold inlets: $f3 u, $f4 the decay till now, $f5 since the strike)
+    x = v.obj("expr $f3 + $f2/max($f4, 1); 50*pow(600, $f1); "
+              "if($f5 > 12 && $f3 + $f2/max($f4, 1) < 1, 1, 0)")
+    # at the strike: u = 0, the strike's decay, the clocks from now
+    sx = v.to((st, 1), "unpack f f f")
+    v.c((sx, 2), 0, x, 3)
+    v.c(v.m((st, 0), "0"), 0, x, 2)
+    for t in (tm, t0):
+        v.c((st, 0), 0, t, 0)
+    # (before any strike u is far past 1 - $f4 is 0: nothing is sent)
+    d = v.to(v.recv(f"al-s{S(L, None, 'Decay')}"), "t f b b")
+    v.c((d, 2), 0, t0, 1)
+    v.c(t0, 0, x, 4)
+    v.c((d, 2), 0, tm, 1)
+    v.c(tm, 0, x, 1)
+    v.c((d, 1), 0, tm, 0)
+    v.c(d, 0, x, 0)
+    gate = v.obj("spigot")
+    v.c(x, 2, gate, 1)
+    pk = v.obj("pack f f")
+    v.c(x, 1, pk, 1)
+    v.c(x, 0, pk, 0)
+    v.c(v.to((x, 1), "t f"), 0, x, 3)          # (kept for the next move: through a [t], an object can't feed itself)
+    v.c(v.to((x, 0), "t f"), 0, x, 2)
+    v.c(pk, 0, gate, 0)
+    lv = v.to(gate, "t l l")
+    v.c(v.ch((lv, 1), "list prepend live", "list trim"), 0, sstrike, 0)
+    # the DSP off once what is left has passed (and a margin, as at the strike)
+    v.c(v.to((lv, 0), "expr (1 - $f1)*$f2 + 0.25*$f2 + 300"), 0, on, 0)
+
+
+def _live_release(v, L, gu, rx, att, on, senv):
+    """live Release: while a note releases, a move of its release time (Releas, or GRel for a gate's hit) acts on it:
+    the ramp to 0 starts again from where it is, over what is left of it at the new time. f is the share of the
+    release still to go, taken down at each move at the time it had till then."""
+    R, GR = S(L, None, "Releas"), S(L, None, "GRel")
+    tm = v.obj("timer")
+    # ($f3 f, $f4 the release time till now)
+    x = v.obj("expr $f3 - $f2/max($f4, 1); 5*pow(4000, $f1); "
+              "if($f3 - $f2/max($f4, 1) > 0, ($f3 - $f2/max($f4, 1))*5*pow(4000, $f1), -1)")
+    # the release starts: f = 1, its time, the clock from now; listen to the slot that set it
+    rs = v.to(rx, "t f b")
+    v.c((rs, 1), 0, tm, 0)
+    v.c(v.m((rs, 1), "1"), 0, x, 2)
+    v.c(rs, 0, x, 3)
+    flag = v.obj("f")
+    v.c((gu, 1), 0, flag, 1)
+    sp_r, sp_g = v.obj("spigot"), v.obj("spigot")
+    v.c((rs, 1), 0, flag, 0)
+    fl2 = v.to(flag, "t f f")
+    v.c(v.to((fl2, 1), "== 0"), 0, sp_r, 1)
+    v.c(v.to((fl2, 0), "== 1"), 0, sp_g, 1)
+    # a note on: not releasing any more
+    v.c(v.m((att, 2), "0"), 0, sp_r, 1)
+    v.c(v.m((att, 2), "0"), 0, sp_g, 1)
+    v.c(v.recv(f"al-s{R}"), 0, sp_r, 0)
+    v.c(v.recv(f"al-s{GR}"), 0, sp_g, 0)
+    d = v.obj("t f b b")
+    v.c(sp_r, 0, d, 0)
+    v.c(sp_g, 0, d, 0)
+    v.c((d, 2), 0, tm, 1)
+    v.c(tm, 0, x, 1)
+    v.c((d, 1), 0, tm, 0)
+    v.c(d, 0, x, 0)
+    v.c(v.to((x, 1), "t f"), 0, x, 3)
+    v.c(v.to((x, 0), "t f"), 0, x, 2)
+    rem = v.to(v.to((x, 2), "moses 0"), "t f f", ao=1)
+    v.c(v.m((rem, 1), "0 $1"), 0, senv, 0)
+    v.c(v.to(rem, "+ 150"), 0, on, 0)
 
 
 def _slow(L):

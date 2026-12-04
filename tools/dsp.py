@@ -4,7 +4,8 @@ An engine is a subpatch inside a voice abstraction (al-<layer>.pd), built by eng
   inlets:  0 'on' (1 / 0: selected or not - it fades in or out over 30 ms and switches its DSP off when out),
            1 freq~ (Hz), 2 env~ (the voice's envelope, 0..1), 3 'note' (a control list: hz vel, at each note-on)
   outlets: 0 left~, 1 right~
-Percussive engines take the strike instead of freq~ / env~: inlet 1 'hz vel decay_ms' (see eng_perc).
+Percussive engines take the strike instead of freq~ / env~: inlet 1 'hz vel decay_ms', and 'live u dec' while it
+rings and the Decay moves (engines._env).
 Parameters are slots (model.S): prm() gives a smoothed signal 0..1, prmc() the control value."""
 from pdlib import Canvas
 
@@ -71,9 +72,15 @@ def engine_canvas(name, perc=False):
     """an engine subpatch: returns (canvas, inputs, gain~). inputs: (freq~, env~, note) or, perc, (strike,)"""
     s = Canvas(name, w=1400, h=900)
     on = s.obj("inlet", 20, 5)
-    ins = [s.obj("inlet", 160, 5)] if perc else [s.obj("inlet~", 160, 5), s.obj("inlet~", 300, 5),
-                                                 s.obj("inlet", 440, 5)]
     s.cx, s.cy = 20, 40
+    s.live = None
+    if perc:
+        # (inlet 1 also takes 'live u dec' from the voice while a hit rings and its Decay moves: _env re-ramps)
+        rt = s.to(s.obj("inlet", 160, 5), "route live")
+        ins = [(rt, 1)]
+        s.live = (rt, 0)
+    else:
+        ins = [s.obj("inlet~", 160, 5), s.obj("inlet~", 300, 5), s.obj("inlet", 440, 5)]
     t = s.to(on, "t f f")
     g = s.ch((t, 1), "pack f 30", "line~")
     sw = s.obj("switch~")

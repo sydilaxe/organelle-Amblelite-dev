@@ -246,6 +246,28 @@ def main():
     check("a ringing voice struck again doesn't click", st.max() < 0.03,
           f"largest step {st.max():.4f} (a click: > 0.03; before the fix 0.11)")
 
+    # live Decay: a long bowl hit, its Decay turned down while it rings - it falls away at the new decay (no step);
+    # turned up, it rings on
+    def bowl_dec(move):
+        ev = solo("perc1") + [(10, "al-sel-perc1 bang"), (20, f"al-set {M.S('perc1', None, 'Engine')} {M.engine_value('perc1', 'bowl')}"),
+                              (21, f"al-set {M.S('perc1', None, 'Decay')} 0.9"), (22, f"al-set {M.S('perc1', None, 'Evolve')} 0"),
+                              (500, "al-midi 69 100 1"), (900, f"al-set {M.S('perc1', None, 'Decay')} {move}")]
+        _, a = run(ev, 2.6)
+        return H.rms_db(seg(a, 1.4, 1.6)), H.rms_db(seg(a, 2.3, 2.5)), np.abs(np.diff(seg(a, 0.5, 2.5).mean(axis=1), 2)).max()
+    sh, lo = bowl_dec(0.2), bowl_dec(1.0)
+    check("live Decay: turned down, a ringing hit falls away (no click); up, it rings on",
+          sh[0] < -80 and lo[1] > -45 and sh[2] < 0.03,
+          f"0.5 s after: {sh[0]:.1f} dB (down), {lo[1]:.1f} dB 1.4 s after (up); largest step {sh[2]:.4f}")
+
+    # live Release: the pads released (Stop) with a long release, then the release shortened / lengthened
+    def pad_rel(move):
+        _, a = run(solo("pad") + [(20, f"al-set {M.S('pad', None, 'Releas')} 0.75"), START, (1500, "notesRaw 72 100"),
+                                  (2200, f"al-set {M.S('pad', None, 'Releas')} {move}")], 5)
+        return H.rms_db(seg(a, 2.9, 3.1)), H.rms_db(seg(a, 4.4, 4.6))
+    rs, rl = pad_rel(0.3), pad_rel(0.95)
+    check("live Release: a releasing note follows its Release", rs[0] < -80 and rl[1] > -40,
+          f"shortened: {rs[0]:.1f} dB 0.8 s on; lengthened: {rl[1]:.1f} dB 2.3 s on")
+
     # assign: aux held, knob 1 - the FAV page's first place takes another parameter
     # (the pads' page opened again after aux is let go - which goes home - shows knob 1's new parameter)
     log, _ = H.run([(100, "al-sel-pad bang"), (300, "aux 1"), (400, "knob1 0.95"), (500, "aux 0"),
@@ -541,10 +563,15 @@ def main():
     # press starts it): a bar later, the beats counted down 4 3 2 1; a free loop's 1 bar: a bar at the tempo later
     st_ = S_("drone", None, "LpStrt")
 
-    def rec_at(lenv, sv):
+    def rec_at(lenv, sv, allv=0, viakeys=False):
         ev = solo("drone") + [(100, f"al-set {lpl_} {(lenv + 0.5) / len(M.LOOP_LENS)}"),
                               (101, f"al-set {st_} {(sv + 0.5) / len(M.LOOP_STARTS)}"),
                               (300, "al-notesmode bang"), (320, "al-sel-drone bang"), (1000, "al-loop bang")]
+        if allv:
+            ev.append((102, f"al-set {S_('g', None, 'RecAt')} {(allv + 0.5) / (len(M.LOOP_STARTS) + 1)}"))
+        if viakeys:     # (aux + GLOB: the LOOPER page, its first knob turned (picked up, then on) to instant)
+            ev += [(400, "aux 1"), (420, "notesRaw 68 100"), (440, "notesRaw 68 0"), (460, "aux 0"),
+                   (500, "knob1 0.1"), (520, "knob1 0.3"), (540, f"knob1 {2.5 / (len(M.LOOP_STARTS) + 1)}")]
 
         def probe(c):
             m = c.obj("metro 5", 900, 680)
@@ -568,6 +595,13 @@ def main():
     check("Start: instant, 1 bar (counted down), a free loop's 1 bar", ri is not None and abs(ri - 1000) <= 10 and
           rb is not None and abs(rb - 1000 - bar84) <= 40 and cb == [4, 3, 2, 1] and rf is not None and
           abs(rf - 1000 - bar84) <= 40, f"recording from {ri} / {rb} (count {cb}) / {rf} ms - pressed at 1000, a bar {bar84:.0f}")
+    # the LOOPER page (aux + GLOB): RecAt instant over a layer's own Start (auto) - recording at the press
+    rl, _ = rec_at(0, 0, allv=2)
+    rk, _ = rec_at(0, 0, viakeys=True)
+    ra, _ = rec_at(0, 0)
+    check("LOOPER page (aux + GLOB): RecAt instant records at the press", rl is not None and abs(rl - 1000) <= 10 and
+          rk is not None and abs(rk - 1000) <= 10 and (ra is None or ra - 1000 > 50),
+          f"recording from {rl} (set) / {rk} (by the keys) ms, pressed at 1000; the layer's own auto: {ra}")
 
     # a zone's breath, looped: the sub's breath (to its level) recorded with its notes in one bar; the next cycle
     # plays it back with no breath - loud where it blew, quiet where it didn't
