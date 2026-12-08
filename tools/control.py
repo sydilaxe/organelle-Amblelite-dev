@@ -679,8 +679,11 @@ def gate_hit(L):
 
 def gates(c):
     """the gate sequencer on the drone, sub and pads: on each hit of its pattern (or, with Comp, where another
-    layer's pattern is silent) the layer's notes restart their envelope; Length later (a share of the step) they
-    release. Off: they sustain again."""
+    layer's pattern is silent) the layer's notes restart their envelope, from where it is - GATENV's (HitEnv
+    'gate': punchy) or the voice's own ENV ('voice'); they hold for its attack and then Length (a share of the
+    step), then release. A long attack swells through the hits, a long release rings on under the next (each hit
+    rises from where the last left it), and an LFO on the attack gives every hit a shape of its own. Off: they
+    sustain again."""
     tempo = S("g", None, "Tempo")
     cms = f"60000/({num(tempo)}*24)"
     for L in ("drone", "sub", "pad"):
@@ -688,20 +691,25 @@ def gates(c):
         gate = S(L, None, "Gate")
         acc = (f"if(((alc24/{rc} + {num(S(L, None, 'Rotate'))}) % {num(S(L, None, 'Steps'))}) == 0, 1, "
                f"1 - 0.5*alp[{S(L, None, 'Accent')}])")
+        # (HitEnv: 'gate' - the hits flagged 1, shaped by GATENV; 'voice' - flagged 0, by ENV, as a note you play)
+        he = S(L, None, "HitEnv")
+        hg = f"({opt(he)} == 0)"
         if L == "pad":
-            on = [Loop("4", "alj", [If("alpg[alj]", [SendL("al-pad-g", ["alj", f"0.7*{acc}", "1"])])])]
-            off = [Loop("4", "alj", [If("alpg[alj]", [SendL("al-pad-g", ["alj", "0", "1"])])])]
+            on = [Loop("4", "alj", [If("alpg[alj]", [SendL("al-pad-g", ["alj", f"0.7*{acc}", hg])])])]
+            off = [Loop("4", "alj", [If("alpg[alj]", [SendL("al-pad-g", ["alj", "0", hg])])])]
             hold = [Loop("4", "alj", [If("alpg[alj]", [SendL("al-pad-g", ["alj", "0.7", "0"])])])]
         else:
             x = LX[L]
-            on = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", f"0.85*{acc}", "1"])])]
-            off = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", "0", "1"])])]
+            on = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", f"0.85*{acc}", hg])])]
+            off = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", "0", hg])])]
             hold = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", "0.85", "0"])])]
         # (algt: the gate open - the play view shows the layer's icon while it is, nothing between: it flashes with
         # the gate)
         li = LAYERS.index(L)
         proc(c, f"al-gate-{L}", on + [T("algt", str(li), "1"), T("alpdf", str(li), "1"), Send("al-playdraw"),
-                                      Arm(f"al-gaterel-{L}", f"max(20, alp[{S(L, None, 'Length')}]*{rc}*{cms})",
+                                      Arm(f"al-gaterel-{L}", f"pow(8000, if({hg}, alpe[{S(L, None, 'GAtk')}], "
+                                                             f"alpe[{S(L, None, 'Attack')}])) + "
+                                                             f"max(20, alp[{S(L, None, 'Length')}]*{rc}*{cms})",
                                           stop=f"al-gatestop-{L}")])
         proc(c, f"al-gaterel-{L}", [If(f"{opt(gate)} >= 1", off), T("algt", str(li), "0"), T("alpdf", str(li), "1"), Send("al-playdraw")])
         proc(c, f"al-gateoff-{L}", [Send(f"al-gatestop-{L}"), T("algt", str(li), "0"),

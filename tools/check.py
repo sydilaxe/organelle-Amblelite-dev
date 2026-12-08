@@ -167,6 +167,18 @@ def main():
     k = min(len(e1), len(e2))
     r = float(np.corrcoef(e1[:k], e2[:k])[0, 1])
     check("complementary gates alternate", r < -0.2, f"correlation {r:.2f}")
+    # GATE 3 HitEnv: 'gate' (the default) - the hits keep GATENV's punch whatever ENV says; 'voice' - they follow
+    # ENV: a long Releas rings on under the next hit (the level barely dips), a long Attack swells through them
+    def gated(att, rel, voice=1):
+        _, x = run(solo("pad") + [(30, f"al-set {M.S('pad', None, 'Gate')} 0.5"),
+                                  (31, f"al-set {M.S('pad', None, 'Attack')} {att}"),
+                                  (32, f"al-set {M.S('pad', None, 'Releas')} {rel}"),
+                                  (33, f"al-set {M.S('pad', None, 'HitEnv')} {0.75 if voice else 0.25}")] + [START], 4)
+        e = env(seg(x, 1.5, 4))
+        return np.std(e) / (np.mean(e) + 1e-9)
+    vs, vl, va, vg = gated(0.1, 0.2), gated(0.1, 0.8), gated(0.75, 0.2), gated(0.75, 0.8, voice=0)
+    check("GATE 3 HitEnv: gate keeps its punch, voice follows ENV", vl < 0.5 * vs and va < 0.7 * vs and vg > 0.6 * vs,
+          f"pulse (variation) - voice: short ENV {vs:.2f}, long Releas {vl:.2f}, long Attack {va:.2f}; gate, long ENV {vg:.2f}")
 
     # the chord library: quartal on C - C F Bb Eb (Bb dropped an octave by the voicing)
     _, a = run(solo("pad") + [(40, f"al-set {M.S('g', None, 'Story')} {(35 + 0.5) / len(M.STORIES)}"), START], 3)
@@ -424,7 +436,9 @@ def main():
                           (54, f"al-set {M.S('pad', None, 'Engine')} {M.engine_value('pad', 'saws')}"), START]
     shp = {}
     for name, ev in (("flat", []), ("lp", [(60, f"al-set {fl} 0.15")]), ("hp", [(60, f"al-set {fl} 1")]),
-                     ("drive", [(60, f"al-set {dr} 1")]), ("blur", [(60, f"al-set {bl} 1")])):
+                     ("drive", [(60, f"al-set {dr} 1")]), ("blur", [(60, f"al-set {bl} 1")]),
+                     ("lpbass", [(60, f"al-set {fl} 0.12")]),
+                     ("lpres", [(60, f"al-set {fl} 0.12"), (61, f"al-set {M.S('g', None, 'Reso')} 0.8")])):
         _, x = run(saws + ev, 3)
         shp[name] = seg(x, 1.5, 3)
     br = {k: bright(v) for k, v in shp.items()}
@@ -438,6 +452,10 @@ def main():
     lo_cut = low_db(shp["flat"]) - low_db(shp["hp"])
     check("SHAPE Filter: low-pass left, high-pass right", br["lp"] < 0.6 * br["flat"] and lo_cut > 12,
           f"brightness {br['flat']:.0f} Hz, LP {br['lp']:.0f}; HP: below 250 Hz {lo_cut:.1f} dB down")
+    # (the resonance low down blooms with bass - wider and louder than a whistle's narrow peak)
+    res_lo = low_db(shp["lpres"]) - low_db(shp["lpbass"])
+    check("SHAPE Reso: a resonant low cutoff adds bass", res_lo > 4 and sane,
+          f"below 250 Hz {res_lo:+.1f} dB with Reso, peak {float(np.abs(shp['lpres']).max()):.2f}")
     check("SHAPE Drive: brighter, the level kept", br["drive"] > 1.15 * br["flat"] and abs(lvl["drive"] - lvl["flat"]) < 6
           and sane, f"brightness {br['drive']:.0f} Hz, level {lvl['flat']:.1f} -> {lvl['drive']:.1f} dB")
     corr = lambda v: float(np.corrcoef(v[:, 0], v[:, 1])[0, 1])

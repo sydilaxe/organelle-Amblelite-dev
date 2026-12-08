@@ -648,3 +648,6 @@ perc3.CSend
 perc4.CSend
 g.RecAt
 g.QntAll
+drone.HitEnv
+sub.HitEnv
+pad.HitEnv
