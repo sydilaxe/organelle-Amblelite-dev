@@ -240,7 +240,7 @@ DESC = {
     "ENV:Sustn": "Sustain level.",
     "ENV:Releas": "Release after the note ends, 5 ms .. 20 s (FadeBy env: how the layer leaves). Live: turned while a "
                   "note releases (or moved by an LFO), the fade follows at once.",
-    "GATENV:Attack": "The gate's own envelope (its hits, apart from the notes you play): attack.",
+    "GATENV:Attack": "The gate's own envelope (its hits, apart from the notes you play; GATE 3 HitEnv 'gate'): attack.",
     "GATENV:Decay": "The gate envelope's decay.",
     "GATENV:Sustn": "The gate envelope's sustain level.",
     "GATENV:Releas": "The gate envelope's release.",
@@ -254,7 +254,10 @@ DESC = {
     "GATE:Steps": "Steps in the pattern's cycle (2-16).",
     "GATE:Rotate": "Where the pattern starts.",
     "GATE 2:Rate": "The step length: 1/4 .. 1/32, triplets too.",
-    "GATE 2:Length": "How long each gate stays open (a share of the step).",
+    "GATE 2:Length": "How long each hit holds after its attack (a share of the step); then it releases.",
+    "GATE 3:HitEnv": "Which envelope shapes the hits: gate (GATENV: short and punchy) or voice (the ENV page: long "
+                     "attacks swell through the hits, a long release rings on under the next, an LFO on Attack gives "
+                     "each hit its own shape).",
     "GATE 2:Comp": "Complementary: gate in the gaps of another layer's pattern (drone, sub or pads).",
     "GATE 2:Accent": "How much stronger the cycle's first hit is.",
     "LINES:Lines": "Counterpoint: how often a pad voice steps away from its chord tone and back.",

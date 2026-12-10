@@ -648,6 +648,9 @@ SendP3
 SendP4
 RecAt
 Quant
+HitEnv
+HitEnv
+HitEnv
 C
 C#
 D
@@ -1873,6 +1876,12 @@ off
 1/8
 1/8T
 1/4
+gate
+voice
+gate
+voice
+gate
+voice
 FAV
 LAYER
 ANALOG\ 1
@@ -1883,6 +1892,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -1900,6 +1910,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -1918,6 +1929,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -1935,6 +1947,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -1953,6 +1966,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -1971,6 +1985,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -1989,6 +2004,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -1997,6 +2013,15 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -2169,6 +2194,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -2187,6 +2213,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -2205,6 +2232,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -2223,6 +2251,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -2241,6 +2270,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -2259,6 +2289,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -2277,6 +2308,7 @@ ENV
 PLAY
 GATE
 GATE\ 2
+GATE\ 3
 GATENV
 FEEL
 LFO\ 1
@@ -2285,6 +2317,15 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -2458,8 +2499,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2476,8 +2518,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2494,8 +2537,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2512,8 +2556,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2530,8 +2575,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2548,8 +2594,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2565,8 +2612,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2583,8 +2631,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2601,8 +2650,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2619,8 +2669,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2637,8 +2688,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2655,8 +2707,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2673,8 +2726,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2691,8 +2745,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2709,8 +2764,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2728,8 +2784,9 @@ ENV
 PLAY
 GATE
 GATE\ 2
-LINES
+GATE\ 3
 GATENV
+LINES
 FEEL
 LFO\ 1
 LFO\ 2
@@ -2755,6 +2812,7 @@ LOOP
 LOOP\ 2
 -
 -
+-
 FAV
 LAYER
 LPG\ 1
@@ -2773,6 +2831,7 @@ LOOP
 LOOP\ 2
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -2788,6 +2847,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -2809,6 +2869,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -2824,6 +2885,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3025,6 +3087,17 @@ LOOP\ 2
 -
 -
 -
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 FAV
 LAYER
 BLIP\ 1
@@ -3041,6 +3114,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 FAV
@@ -3061,6 +3135,7 @@ LOOP
 LOOP\ 2
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -3076,6 +3151,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3097,6 +3173,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -3112,6 +3189,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3313,6 +3391,17 @@ LOOP\ 2
 -
 -
 -
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 FAV
 LAYER
 BLIP\ 1
@@ -3329,6 +3418,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 FAV
@@ -3349,6 +3439,7 @@ LOOP
 LOOP\ 2
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -3364,6 +3455,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3385,6 +3477,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -3400,6 +3493,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3601,6 +3695,17 @@ LOOP\ 2
 -
 -
 -
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 FAV
 LAYER
 BLIP\ 1
@@ -3617,6 +3722,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 FAV
@@ -3637,6 +3743,7 @@ LOOP
 LOOP\ 2
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -3652,6 +3759,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3673,6 +3781,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -3691,6 +3800,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 WAVE\ 1
@@ -3706,6 +3816,17 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -3907,6 +4028,7 @@ EVOLVE
 -
 -
 -
+-
 FAV
 LAYER
 RHYTHM\ 1
@@ -3925,6 +4047,7 @@ EVOLVE
 -
 -
 -
+-
 FAV
 LAYER
 DELAY\ 1
@@ -3934,6 +4057,20 @@ LFO\ 1
 LFO\ 2
 BREATH
 EVOLVE
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -4465,12 +4602,44 @@ LOOPER
 -
 -
 -
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 MIX\ 1
 MIX\ 2
 MIX\ 3
 SEND\ 1
 SEND\ 2
 SHAPE
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -5074,6 +5243,7 @@ B6/9
 16/1
 17/1
 18/1
+19/1
 1/2
 2/2
 3/2
@@ -5092,6 +5262,7 @@ B6/9
 16/2
 17/2
 18/2
+19/2
 1/3
 2/3
 3/3
@@ -5110,6 +5281,7 @@ B6/9
 16/3
 17/3
 18/3
+19/3
 1/4
 2/4
 3/4
@@ -5128,6 +5300,7 @@ B6/9
 16/4
 17/4
 18/4
+19/4
 1/5
 2/5
 3/5
@@ -5146,6 +5319,7 @@ B6/9
 16/5
 17/5
 18/5
+19/5
 1/6
 2/6
 3/6
@@ -5164,6 +5338,7 @@ B6/9
 16/6
 17/6
 18/6
+19/6
 1/7
 2/7
 3/7
@@ -5182,6 +5357,7 @@ B6/9
 16/7
 17/7
 18/7
+19/7
 1/8
 2/8
 3/8
@@ -5200,6 +5376,7 @@ B6/9
 16/8
 17/8
 18/8
+19/8
 1/9
 2/9
 3/9
@@ -5218,6 +5395,7 @@ B6/9
 16/9
 17/9
 18/9
+19/9
 1/10
 2/10
 3/10
@@ -5236,6 +5414,7 @@ B6/9
 16/10
 17/10
 18/10
+19/10
 1/11
 2/11
 3/11
@@ -5254,6 +5433,7 @@ B6/9
 16/11
 17/11
 18/11
+19/11
 1/12
 2/12
 3/12
@@ -5272,6 +5452,7 @@ B6/9
 16/12
 17/12
 18/12
+19/12
 1/13
 2/13
 3/13
@@ -5290,6 +5471,7 @@ B6/9
 16/13
 17/13
 18/13
+19/13
 1/14
 2/14
 3/14
@@ -5308,6 +5490,7 @@ B6/9
 16/14
 17/14
 18/14
+19/14
 1/15
 2/15
 3/15
@@ -5326,6 +5509,7 @@ B6/9
 16/15
 17/15
 18/15
+19/15
 1/16
 2/16
 3/16
@@ -5344,6 +5528,7 @@ B6/9
 16/16
 17/16
 18/16
+19/16
 1/17
 2/17
 3/17
@@ -5362,6 +5547,7 @@ B6/9
 16/17
 17/17
 18/17
+19/17
 1/18
 2/18
 3/18
@@ -5380,6 +5566,26 @@ B6/9
 16/18
 17/18
 18/18
+19/18
+1/19
+2/19
+3/19
+4/19
+5/19
+6/19
+7/19
+8/19
+9/19
+10/19
+11/19
+12/19
+13/19
+14/19
+15/19
+16/19
+17/19
+18/19
+19/19
 +
 GLOBAL
 off

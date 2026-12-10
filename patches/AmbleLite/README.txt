@@ -106,7 +106,8 @@ TAPPED RHYTHMS: aux + top F# arms the shown layer's pattern the same way; each c
 the notes you play on it, snapped to the nearest step, until aux + top F# switches it to play. The lane's
 Patt (MOTION page) or the gate's Gate turns to 'tapped'; euclid / on goes back (the tapped one is kept).
 
-GATE: each gate has its own envelope (GATENV). FEEL: Swing and its feel (swing, lilt, drag, limp) on
+GATE: the hits play GATENV (punchy) or, GATE 3 HitEnv 'voice', the voice's ENV: long attacks swell,
+long releases ring under the next hit. FEEL: Swing and its feel (swing, lilt, drag, limp) on
 the gates and the lanes. MORPH (PERFRM page): how long a recalled snapshot glides (0 = at once).
 
 ARTICULATION: artic (every note restarts), legato (overlapping notes don't), porta (overlapping notes

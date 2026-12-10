@@ -174,13 +174,20 @@ def shape_filter(c, sides):
         f.c(f.ch(f.recv(f"al-s{fs}"), "t b"), 0, hz, 0)
         hp, lp, rc = (f.ch(f.to((hz, i), "pack f 40"), "line~") for i in range(3))
         # (Reso: up to Q 30 and a peak 24 times the level - extreme near the top, a whistle; the master's soft
-        # limit keeps it below clipping)
-        k = f.obj(f"expr 24*alpe[{rs}]*alpe[{rs}]*min(1, {u}*{u}*4)")     # (growing in gently from the middle)
-        q = f.obj(f"expr 0.7 + 30*alpe[{rs}]*alpe[{rs}]")
+        # limit keeps it below clipping. In the bass (the cutoff below 400 Hz) the peak grows up to 3 times and
+        # widens (Q down to 0.4 of it): a narrow peak at 60 Hz is a band of 2 Hz, ringing but holding almost
+        # nothing - wider and louder, the resonant cutoff blooms with bass as it closes. Below 35 Hz the bloom
+        # eases off again (no sub rumble). On the low-pass side it grows in gently from the middle (there the
+        # cutoff starts at 7 kHz, a whistle); the high-pass side starts at 5 Hz, so it comes in quickly - the
+        # resonant bump sweeps up through the bass)
+        cut = f"min(7000, if({fv} > 0.5, {hpf}, {lpf}))"
+        bass = f"min(1, max(0, log(400/{cut})/2.302585))*min(1, {cut}/35)"
+        gate = f"if({fv} < 0.5, min(1, {u}*{u}*4), min(1, {u}*10))"
+        r2 = f"alpe[{rs}]*alpe[{rs}]"
+        kq = f.obj(f"expr 24*{r2}*{gate}*(1 + 2*{bass}); 0.7 + 30*{r2}*(1 - 0.6*{bass})")
         for sl in (fs, rs):
-            t = f.ch(f.recv(f"al-s{sl}"), "t b b")
-            f.c((t, 0), 0, k, 0)
-            f.c((t, 1), 0, q, 0)
+            f.c(f.ch(f.recv(f"al-s{sl}"), "t b"), 0, kq, 0)
+        k, q = (kq, 0), (kq, 1)
         ks = f.ch(k, "pack f 40", "line~")
         outs = []
         for x in fins:

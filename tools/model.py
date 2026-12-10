@@ -243,11 +243,13 @@ def _layer_controls(layer, engines=()):
                   Param("Rotate", 0, lo=0, hi=15)]),
         ("GATE 2", [Param("Rate", 1, opts=RATES), Param("Length", 0.5), Param("Comp", 0, opts=COMPS),
                     Param("Accent", 0.3)]),
+        # which envelope shapes the hits: gate (GATENV - punchy) or voice (ENV - long, overlapping, with its LFOs)
+        ("GATE 3", [Param("HitEnv", 0, opts=["gate", "voice"], late=6)]),
         # counterpoint (pads): on the hits of a pattern, a voice steps from its chord tone and back
         ] + ([("LINES", [Param("Lines", 0.0), Param("Rate", 1, opts=RATES, key="LnRate"),
                          Param("Voices", 0, opts=LINE_VOICES, key="LnVoic"),
                          Param("Style", 0, opts=LINE_STYLES, key="LnStyl")])] if layer == "pad" else []) + [
-        # the gate's own envelope: its hits shaped apart from the notes you play
+        # the gate's own envelope: its hits shaped apart from the notes you play (GATE 3 HitEnv 'gate')
         ("GATENV", [Param("Attack", 0.15, key="GAtk"), Param("Decay", 0.4, key="GDec"),
                     Param("Sustn", 0.6, key="GSus"), Param("Releas", 0.35, key="GRel")]),
         feel] + lfos + [breath, evolve, loop, loop2]
@@ -576,6 +578,12 @@ for _, ps in GLOBAL_PAGES:          # (the LOOPER page)
     for p in ps:
         if isinstance(p, Param) and p.late == 5:
             _add(("g", None, p.key), p)
+SLOT_HISTORY.append(len(SLOTS))
+for L in LAYERS:                    # (the drone's, sub's and pads' HitEnv: the gate's hits by GATENV or ENV)
+    for _, ps in LAYER_PAGES[L][1]:
+        for p in ps:
+            if p.late == 6:
+                _add((L, None, p.key), p)
 NSLOTS = len(SLOTS)
 # the engine change (a file from before it: the sub's Engine was 1 of 4; a pad on choir becomes voice) -
 # features.engine_fix, the editor's widen
@@ -606,7 +614,12 @@ def pages(layer, engine):
     out = [("FAV", fav)]
     out += [(n, [S(layer, None, p.key) for p in ps] + [-1] * (4 - len(ps))) for n, ps in front]
     out += ep
-    out += [(n, [S(layer, None, p.key) for p in ps] + [-1] * (4 - len(ps))) for n, ps in back]
+    # (GATENV shown right after GATE 3, its switch - its slots come later, after the pads' LINES)
+    bk = [x for x in back if x[0] != "GATENV"]
+    for i, x in enumerate(bk):
+        if x[0] == "GATE 3":
+            bk[i + 1:i + 1] = [x for x in back if x[0] == "GATENV"]
+    out += [(n, [S(layer, None, p.key) for p in ps] + [-1] * (4 - len(ps))) for n, ps in bk]
     return out
 
 
