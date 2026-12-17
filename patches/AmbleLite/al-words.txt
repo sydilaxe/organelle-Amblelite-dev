@@ -651,6 +651,9 @@ Quant
 HitEnv
 HitEnv
 HitEnv
+Mode
+Mode
+Mode
 C
 C#
 D
@@ -1882,6 +1885,12 @@ gate
 voice
 gate
 voice
+drone
+played
+drone
+played
+drone
+played
 FAV
 LAYER
 ANALOG\ 1
@@ -1890,6 +1899,7 @@ ANALOG\ 3
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -1908,6 +1918,7 @@ FM\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -1927,6 +1938,7 @@ SPECTR\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -1945,6 +1957,7 @@ FROST\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -1964,6 +1977,7 @@ CHOIR\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -1983,6 +1997,7 @@ BOWED\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2002,6 +2017,7 @@ GENDY\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2013,6 +2029,15 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -2192,6 +2217,7 @@ SINE\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2211,6 +2237,7 @@ WARM\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2230,6 +2257,7 @@ PULSE\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2249,6 +2277,7 @@ FM\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2268,6 +2297,7 @@ BOOM\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2287,6 +2317,7 @@ REESE\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2306,6 +2337,7 @@ DUB\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2317,6 +2349,15 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -2497,6 +2538,7 @@ SINE\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2516,6 +2558,7 @@ FM\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2535,6 +2578,7 @@ SAWS\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2554,6 +2598,7 @@ PWM\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2573,6 +2618,7 @@ WAVE\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2592,6 +2638,7 @@ VOICE\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2610,6 +2657,7 @@ PART\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2629,6 +2677,7 @@ FOLD\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2648,6 +2697,7 @@ PULSR\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2667,6 +2717,7 @@ SYNC\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2686,6 +2737,7 @@ CZ\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2705,6 +2757,7 @@ STRING\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2724,6 +2777,7 @@ VOSIM\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2743,6 +2797,7 @@ LISSA\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2762,6 +2817,7 @@ CHIP\ 1
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2782,6 +2838,7 @@ VECTOR\ 2
 SEND
 ENV
 PLAY
+PLAY\ 2
 GATE
 GATE\ 2
 GATE\ 3
@@ -2813,6 +2870,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 LPG\ 1
@@ -2832,6 +2890,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -2847,6 +2906,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -2870,6 +2930,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -2889,6 +2950,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 WAVE\ 1
@@ -2904,6 +2966,17 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -3117,6 +3190,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 LPG\ 1
@@ -3136,6 +3210,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -3151,6 +3226,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3174,6 +3250,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -3193,6 +3270,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 WAVE\ 1
@@ -3208,6 +3286,17 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -3421,6 +3510,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 LPG\ 1
@@ -3440,6 +3530,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -3455,6 +3546,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3478,6 +3570,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -3497,6 +3590,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 WAVE\ 1
@@ -3512,6 +3606,17 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -3725,6 +3830,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 LPG\ 1
@@ -3744,6 +3850,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 BOWL\ 1
@@ -3759,6 +3866,7 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
 -
 -
 -
@@ -3782,6 +3890,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 METAL\ 1
@@ -3801,6 +3910,7 @@ LOOP\ 2
 -
 -
 -
+-
 FAV
 LAYER
 WAVE\ 1
@@ -3816,6 +3926,17 @@ BREATH
 EVOLVE
 LOOP
 LOOP\ 2
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -4029,6 +4150,7 @@ EVOLVE
 -
 -
 -
+-
 FAV
 LAYER
 RHYTHM\ 1
@@ -4048,6 +4170,7 @@ EVOLVE
 -
 -
 -
+-
 FAV
 LAYER
 DELAY\ 1
@@ -4057,6 +4180,20 @@ LFO\ 1
 LFO\ 2
 BREATH
 EVOLVE
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -4618,12 +4755,44 @@ LOOPER
 -
 -
 -
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 MIX\ 1
 MIX\ 2
 MIX\ 3
 SEND\ 1
 SEND\ 2
 SHAPE
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
 -
 -
 -
@@ -5244,6 +5413,7 @@ B6/9
 17/1
 18/1
 19/1
+20/1
 1/2
 2/2
 3/2
@@ -5263,6 +5433,7 @@ B6/9
 17/2
 18/2
 19/2
+20/2
 1/3
 2/3
 3/3
@@ -5282,6 +5453,7 @@ B6/9
 17/3
 18/3
 19/3
+20/3
 1/4
 2/4
 3/4
@@ -5301,6 +5473,7 @@ B6/9
 17/4
 18/4
 19/4
+20/4
 1/5
 2/5
 3/5
@@ -5320,6 +5493,7 @@ B6/9
 17/5
 18/5
 19/5
+20/5
 1/6
 2/6
 3/6
@@ -5339,6 +5513,7 @@ B6/9
 17/6
 18/6
 19/6
+20/6
 1/7
 2/7
 3/7
@@ -5358,6 +5533,7 @@ B6/9
 17/7
 18/7
 19/7
+20/7
 1/8
 2/8
 3/8
@@ -5377,6 +5553,7 @@ B6/9
 17/8
 18/8
 19/8
+20/8
 1/9
 2/9
 3/9
@@ -5396,6 +5573,7 @@ B6/9
 17/9
 18/9
 19/9
+20/9
 1/10
 2/10
 3/10
@@ -5415,6 +5593,7 @@ B6/9
 17/10
 18/10
 19/10
+20/10
 1/11
 2/11
 3/11
@@ -5434,6 +5613,7 @@ B6/9
 17/11
 18/11
 19/11
+20/11
 1/12
 2/12
 3/12
@@ -5453,6 +5633,7 @@ B6/9
 17/12
 18/12
 19/12
+20/12
 1/13
 2/13
 3/13
@@ -5472,6 +5653,7 @@ B6/9
 17/13
 18/13
 19/13
+20/13
 1/14
 2/14
 3/14
@@ -5491,6 +5673,7 @@ B6/9
 17/14
 18/14
 19/14
+20/14
 1/15
 2/15
 3/15
@@ -5510,6 +5693,7 @@ B6/9
 17/15
 18/15
 19/15
+20/15
 1/16
 2/16
 3/16
@@ -5529,6 +5713,7 @@ B6/9
 17/16
 18/16
 19/16
+20/16
 1/17
 2/17
 3/17
@@ -5548,6 +5733,7 @@ B6/9
 17/17
 18/17
 19/17
+20/17
 1/18
 2/18
 3/18
@@ -5567,6 +5753,7 @@ B6/9
 17/18
 18/18
 19/18
+20/18
 1/19
 2/19
 3/19
@@ -5586,6 +5773,27 @@ B6/9
 17/19
 18/19
 19/19
+20/19
+1/20
+2/20
+3/20
+4/20
+5/20
+6/20
+7/20
+8/20
+9/20
+10/20
+11/20
+12/20
+13/20
+14/20
+15/20
+16/20
+17/20
+18/20
+19/20
+20/20
 +
 GLOBAL
 off

@@ -239,6 +239,9 @@ def _layer_controls(layer, engines=()):
         ("ENV", [Param("Attack", 0.45), Param("Decay", 0.6), Param("Sustn", 0.85), Param("Releas", 0.55)]),
         ("PLAY", [Param("Artic", 2, opts=ARTIC), Param("Glide", 0.45), Param("Octave", OCT_DEFAULT[layer], opts=OCTAVES),
                   Param("Pan", 0.5)]),
+        # how the layer sounds: drone (the story's chord when you don't play, notes latched) or played (silent till
+        # you play it - keys or MIDI - each note by ENV: its attack, its release when you let go)
+        ("PLAY 2", [Param("Mode", 0, opts=["drone", "played"], late=7)]),
         ("GATE", [Param("Gate", 0, opts=["off", "on", "tapped"]), Param("Hits", 3, lo=1, hi=16), Param("Steps", 8, lo=2, hi=16),
                   Param("Rotate", 0, lo=0, hi=15)]),
         ("GATE 2", [Param("Rate", 1, opts=RATES), Param("Length", 0.5), Param("Comp", 0, opts=COMPS),
@@ -583,6 +586,12 @@ for L in LAYERS:                    # (the drone's, sub's and pads' HitEnv: the 
     for _, ps in LAYER_PAGES[L][1]:
         for p in ps:
             if p.late == 6:
+                _add((L, None, p.key), p)
+SLOT_HISTORY.append(len(SLOTS))
+for L in LAYERS:                    # (the drone's, sub's and pads' Mode: drone or played)
+    for _, ps in LAYER_PAGES[L][1]:
+        for p in ps:
+            if p.late == 7:
                 _add((L, None, p.key), p)
 NSLOTS = len(SLOTS)
 # the engine change (a file from before it: the sub's Engine was 1 of 4; a pad on choir becomes voice) -

@@ -75,7 +75,8 @@ FUNCS = {
     "al-loop": ("LOOP", "The shown layer's looper: arm, the first pass, overdub, play (see Looping). With aux, held half a second: stop / play its loop."),
     "al-loopstop": ("STOP", "Stop / play the shown layer's loop."),
     "al-loopclear": ("CLR LOOP", "Clear the shown layer's loop (or cancel an armed one)."),
-    "al-latch": ("LATCH", "Latch on / off for the shown layer (drone, sub, pads): notes keep sounding."),
+    "al-latch": ("LATCH", "Latch on / off for the shown layer (drone, sub, pads): notes keep sounding (while the piece "
+                          "runs, PLAY 2 Mode drone)."),
     "al-clear": ("CLEAR", "Clear the shown layer: back to its default notes."),
     "al-vis": ("VISUAL", "The visualizer: an abstract oscilloscope, each shape moved by its layer's waveform - the "
                          "master's trace across the screen, the drone a closed shape whose outline is its waveform, "
@@ -249,6 +250,9 @@ DESC = {
     "PLAY:Glide": "The slide time (the same for a step or a leap).",
     "PLAY:Octave": "The layer's octave.",
     "PLAY:Pan": "Its place left - right.",
+    "PLAY 2:Mode": "drone: the story's chord sounds when you don't play, and the notes you play latch (LATCH); "
+                   "played: silent till you play it (keys in notes mode, or MIDI), each note by ENV - its attack, "
+                   "its release when you let go. With the piece stopped, notes always play by ENV.",
     "GATE:Gate": "The gate sequencer: off (the layer sustains), on (Euclidean), tapped (your tapped rhythm).",
     "GATE:Hits": "Hits in the pattern.",
     "GATE:Steps": "Steps in the pattern's cycle (2-16).",

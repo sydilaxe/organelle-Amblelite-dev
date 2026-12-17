@@ -272,6 +272,38 @@ def release_ms(L):
     return f"5*pow(4000, alpe[{S(L, None, 'Releas')}])"
 
 
+def drones(L):
+    """whether layer L (drone, sub, pads) drones - its PLAY 2 Mode 'drone': the story's chord when you don't play,
+    notes latched - or is played ('played': silent till you play it, each note by ENV)"""
+    return f"({opt(S(L, None, 'Mode'))} == 0)"
+
+
+def latched(L):
+    """whether layer L's notes keep sounding when let go: its latch, in drone mode, while the piece runs (stopped,
+    or played: every note by its envelope - its release when you let go)"""
+    return f"(allatch[{LAYERS.index(L)}] && {drones(L)} && alrun)"
+
+
+def modes(c):
+    """PLAY 2 Mode, turned: to played, the notes you are not holding (the story's chord, latched ones) release; to
+    drone, the story's chord comes back (al-def). Acted on only when it changes (a snapshot recalled with the same
+    Mode leaves what plays alone)"""
+    for L in ("drone", "sub", "pad"):
+        li = LAYERS.index(L)
+        md = f"almd{li}"
+        if L == "pad":
+            rel = [Loop("4", "alj", [If("alpg[alj] && (alpk[alj] < 0 || alphc == 0)", [
+                SendL("al-pad-g", ["alj", "0", "0"]), T("alpg", "alj", "0"), T("alpk", "alj", "-1")])])]
+        else:
+            x = LX[L]
+            rel = [If(f"al{x}hc == 0 && al{x}on", [SendL(f"al-{L}-g", ["0", "0", "0"]), V(f"al{x}on", "0")])]
+        proc(c, f"al-mode-{L}", [If(f"{opt(S(L, None, 'Mode'))} != {md}", [
+            V(md, opt(S(L, None, "Mode"))),
+            If(f"{md} == 1", rel, [T("alusr", str(li), "0"), If(f"alrun && alin[{li}]", [Call(f"al-def-{L}")])]),
+            Call("al-redraw")])])
+        c.c(c.ch(c.recv(f"al-s{S(L, None, 'Mode')}"), "t b"), 0, c.obj(f"s al-mode-{L}"), 0)
+
+
 def layer_switches(c):
     """each layer is in or out (alin). In: its level fades up (the PERFRM page's Fade) and it plays - the drone,
     sub and pads their default or latched notes, a lane its pattern. Out: its level fades down, then its notes
@@ -304,7 +336,7 @@ def layer_switches(c):
             proc(c, f"al-outrel-{L}", [If(f"alin[{li}] == 0 && al{x}on", [
                 SendL(f"al-{L}-g", ["0", "0", "0"]), V(f"al{x}on", "0"), V(f"al{x}k", "1")])])
             proc(c, f"al-inon-{L}", [If(f"al{x}on == 0", [
-                If(f"al{x}k", [V(f"al{x}k", "0"), V(f"al{x}tv", "0.85"), Call(f"al-mono-{L}")],
+                If(f"al{x}k", [V(f"al{x}k", "0"), If(drones(L), [V(f"al{x}tv", "0.85"), Call(f"al-mono-{L}")])],
                    [If(f"alrun && alusr[{li}] == 0", [Call(f"al-def-{L}")])])])])
         elif L == "pad":
             proc(c, "al-outrel-pad", [If("alin[2] == 0", [Loop("4", "alj", [If("alpg[alj]", [
@@ -312,8 +344,8 @@ def layer_switches(c):
             proc(c, "al-inon-pad", [
                 V("alj", "alprm[0] + alprm[1] + alprm[2] + alprm[3]"),
                 If("alj > 0", [Loop("4", "alj", [If("alprm[alj]", [
-                    T("alprm", "alj", "0"), SendL("al-pad-n", ["alj", "alpvn[alj]", "0"]),
-                    SendL("al-pad-g", ["alj", "0.7", "0"]), T("alpg", "alj", "1")])])],
+                    T("alprm", "alj", "0"), If(drones("pad"), [SendL("al-pad-n", ["alj", "alpvn[alj]", "0"]),
+                    SendL("al-pad-g", ["alj", "0.7", "0"]), T("alpg", "alj", "1")])])])],
                    [If("alrun && alusr[2] == 0", [Call("al-def-pad")])])])
         else:
             proc(c, f"al-outrel-{L}", [])
@@ -333,6 +365,7 @@ def pages(c):
              + [If("alnotes", [V("alstick", "0"), V("alpop", "0"), V("alpatv", "0"), Call("al-pickreset")],
                    [V("alstick", "1"), Call("al-pickreset"), Call("al-popup")])])
     layer_switches(c)
+    modes(c)
     proc(c, "al-global", [V("alstick", "1"), If(f"alview == {VIEW_GLOBAL}", [V("alpage", f"(alpage + 1) % {len(M.GLOBAL_PAGES)}")],
                              [V("alview", str(VIEW_GLOBAL)), V("alpage", "0")]), Call("al-pickreset"), Call("al-popup")])
     # (aux + GLOB: the LOOPER page - the looper's settings for every layer - straight away)
@@ -503,8 +536,8 @@ def mono(c, L):
     proc(c, f"al-in-{L}-do", [If(f"{v} > 0", [
         T("alusr", str(li), "1"), V(tn, f"{n} + {octave(L)}"), V(tv, v), Call(f"al-mono-{L}"), V(hc, f"{hc} + 1")],
         [V(hc, f"max(0, {hc} - 1)"),
-         If(f"allatch[{li}] == 0 && {hc} == 0 && {on}", [SendL(f"al-{L}-g", ["0", "0", "0"]), V(on, "0")])])])
-    ov = f"({hc} > 0 || (allatch[{li}] && {on}))"
+         If(f"{latched(L)} == 0 && {hc} == 0 && {on}", [SendL(f"al-{L}-g", ["0", "0", "0"]), V(on, "0")])])])
+    ov = f"({hc} > 0 || ({latched(L)} && {on}))"
     proc(c, f"al-mono-{L}", [
         SendL(f"al-{L}-n", ["0", tn, f"if({zone(L)} == 3 || ({zone(L)} == 2 && {ov}), {glide_ms(L)}, 0)"]),
         If(f"{zone(L)} == 0 || {ov} == 0 || {on} == 0", [SendL(f"al-{L}-g", ["0", tv, "0"]), V(on, "1")]),
@@ -517,7 +550,7 @@ def pads(c):
         T("alusr", "2", "1"), If("alphc == 0", [Call("al-pbegin")]), V("alphc", "alphc + 1"),
         V("alptn", f"alpn + {octave('pad')}"), V("alptv", "alpv2"), V("alpkey", "alpn"), Call("al-pnote")],
         [V("alphc", "max(0, alphc - 1)"),
-         If("allatch[2] == 0", [Loop("4", "alj", [If("alpk[alj] == alpn && alpg[alj]", [
+         If(f"{latched('pad')} == 0", [Loop("4", "alj", [If("alpk[alj] == alpn && alpg[alj]", [
              SendL("al-pad-g", ["alj", "0", "0"]), T("alpg", "alj", "0"), T("alpk", "alj", "-1")])])],
             [If("alphc == 0", [Call("al-pend")])])])])
     proc(c, "al-pbegin", [Loop("4", "alj", [T("alpa", "alj", "0")])])
@@ -529,8 +562,8 @@ def pads(c):
     z = zone("pad")
     proc(c, "al-pnote", [
         V("alpbest", "1e10"), V("alpj", "0"),
-        Loop("4", "alj", [If(f"if(allatch[2] || alpkey < 0, {nearest}, {oldest}) < alpbest", [
-            V("alpbest", f"if(allatch[2] || alpkey < 0, {nearest}, {oldest})"), V("alpj", "alj")])]),
+        Loop("4", "alj", [If(f"if({latched('pad')} || alpkey < 0, {nearest}, {oldest}) < alpbest", [
+            V("alpbest", f"if({latched('pad')} || alpkey < 0, {nearest}, {oldest})"), V("alpj", "alj")])]),
         SendL("al-pad-n", ["alpj", "alptn", f"if({z} == 3 || ({z} == 2 && {ov}), {glide_ms('pad')}, 0)"]),
         If(f"{z} == 0 || {ov} == 0", [SendL("al-pad-g", ["alpj", "alptv", "0"])]),
         T("alpg", "alpj", "1"), T("alpvn", "alpj", "alptn"), T("alpa", "alpj", "1"), T("alpk", "alpj", "alpkey"),
@@ -797,12 +830,12 @@ def story(c):
         Call("al-suggest"),
         If("alrun", [If(f"alusr[{i}] == 0 && alin[{i}]", [Call(f"al-def-{L}")]) for i, L in enumerate(("drone", "sub", "pad"))]),
         Call("al-redraw")])
-    proc(c, "al-def-drone", [V("aldtn", f"48 + {k} + {octave('drone')}"), V("aldtv", "0.85"), Call("al-mono-drone")])
-    proc(c, "al-def-sub", [V("alstn", sub_base), V("alstv", "0.85"), Call("al-mono-sub")])
-    proc(c, "al-def-pad", [Call("al-pbegin"),
+    proc(c, "al-def-drone", [If(drones("drone"), [V("aldtn", f"48 + {k} + {octave('drone')}"), V("aldtv", "0.85"), Call("al-mono-drone")])])
+    proc(c, "al-def-sub", [If(drones("sub"), [V("alstn", sub_base), V("alstv", "0.85"), Call("al-mono-sub")])])
+    proc(c, "al-def-pad", [If(drones("pad"), [Call("al-pbegin"),
                            Loop("4", "alci", [V("alptn", "alch[alci]"), V("alptv", "0.7"), V("alpkey", "-1"),
                                               Call("al-pnote")]),
-                           Call("al-pend")])
+                           Call("al-pend")])])
     # the next chord: the story's - or, listening while you hold notes, the best suggestion holding them
     lis = S("g", None, "Listen")
     proc(c, "al-chordnext", [If(f"{opt(lis)} == 1 && alhcnt > 0", [

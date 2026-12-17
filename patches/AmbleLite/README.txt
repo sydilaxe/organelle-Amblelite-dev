@@ -110,6 +110,9 @@ GATE: the hits play GATENV (punchy) or, GATE 3 HitEnv 'voice', the voice's ENV: 
 long releases ring under the next hit. FEEL: Swing and its feel (swing, lilt, drag, limp) on
 the gates and the lanes. MORPH (PERFRM page): how long a recalled snapshot glides (0 = at once).
 
+PLAY 2 Mode: drone (the story's chord, notes latched) or played (silent till you play it - keys or
+MIDI - each note by ENV). Stopped, notes always play by ENV.
+
 ARTICULATION: artic (every note restarts), legato (overlapping notes don't), porta (overlapping notes
 slide), slide (every note slides). Glide sets the slide time.
 

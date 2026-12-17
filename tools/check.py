@@ -92,6 +92,21 @@ def main():
     found = all(any(abs(t - w) < 3 for t in tops) for w in want)
     check("pads latch a played chord", found and H.rms_db(x) > -40, f"peaks {[round(t) for t in tops][:8]}")
 
+    # PLAY 2 Mode 'played': the pads silent while the piece runs (no story chord) till played, a chord sounding while
+    # held and released by ENV when let go; and with the piece stopped, a note played on the sub (Mode drone, its
+    # latch on) released when let go too
+    ev = solo("pad") + [(40, f"al-set {M.S('pad', None, 'Mode')} 0.75"), START] + \
+        [(2000 + 10 * i, f"al-midi {n} 100 4") for i, n in enumerate((57, 61, 64))] + \
+        [(3000 + 10 * i, f"al-midi {n} 0 4") for i, n in enumerate((57, 61, 64))]
+    _, a = run(ev, 6)
+    quiet, held, after = H.rms_db(seg(a, 1.2, 1.9)), H.rms_db(seg(a, 2.5, 2.9)), H.rms_db(seg(a, 5.4, 6))
+    check("PLAY 2 Mode played: silent till played, released by ENV", quiet < -70 and held > -40 and after < -60,
+          f"before {quiet:.0f} dB, held {held:.0f} dB, let go {after:.0f} dB")
+    _, a = run(solo("sub") + [(1000, "al-midi 69 100 3"), (1100, "al-midi 69 0 3")], 4)
+    hit, after = H.rms_db(seg(a, 1.05, 1.1)), H.rms_db(seg(a, 3.4, 4))
+    check("stopped: a played note releases by ENV (no latch)", hit > -45 and after < -60,
+          f"played {hit:.0f} dB, let go {after:.0f} dB")
+
     # the percussion pattern: 5 hits in 8 sixteenths at 84 bpm, counted as strikes
     log, a = H.run(solo("perc1") + [START], 5, d=d, keep=True, prints=("al-perc1-hit",))
     hits = sum(1 for l in log.splitlines() if l.startswith("al-perc1-hit"))
