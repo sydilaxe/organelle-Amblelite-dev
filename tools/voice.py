@@ -70,8 +70,12 @@ def voice(L):
         gu = v.ch(v.recv(f"al-{L}-g"), "route $1", "unpack f f")
         g = v.to(gu, "t f f")
         sel = v.to((g, 0), "sel 0")
-        # release: to 0 over R, the DSP off after it
-        rel = v.to(sel, "t b b")
+        # release: to 0 over R, the DSP off after it - only while the voice sounds (the drone's and sub's two
+        # voices are both let go at once; one already off would queue the ramp in its switched-off [vline~])
+        sounding = v.obj("spigot")
+        v.c(v.recv("$0-sw"), 0, sounding, 1)
+        v.c(sel, 0, sounding, 0)
+        rel = v.to(sounding, "t b b")
         rx = v.obj(f"expr if($f2, {env_ms()['R'].format(f'alpe[{GR}]')}, {env_ms()['R'].format(f'alpe[{R}]')})")
         v.c((gu, 1), 0, rx, 1)
         v.c((rel, 0), 0, rx, 0)
@@ -198,7 +202,6 @@ def _live_decay(v, L, st, on, sstrike):
     v.c(v.m((st, 0), "0"), 0, x, 2)
     for t in (tm, t0):
         v.c((st, 0), 0, t, 0)
-    # (before any strike u is far past 1 - $f4 is 0: nothing is sent)
     d = v.to(v.recv(f"al-s{S(L, None, 'Decay')}"), "t f b b")
     v.c((d, 2), 0, t0, 1)
     v.c(t0, 0, x, 4)
@@ -211,9 +214,19 @@ def _live_decay(v, L, st, on, sstrike):
     pk = v.obj("pack f f")
     v.c(x, 1, pk, 1)
     v.c(x, 0, pk, 0)
-    v.c(v.to((x, 1), "t f"), 0, x, 3)          # (kept for the next move: through a [t], an object can't feed itself)
-    v.c(v.to((x, 0), "t f"), 0, x, 2)
-    v.c(pk, 0, gate, 0)
+    # (the state kept for the next move once both are out: [expr] sends its outlets right to left, each worked out
+    # as it goes - fed straight back, the new decay reached $f4 before u was, and u came out divided by it: a hit
+    # cut dead when Decay was turned down)
+    kp = v.to(pk, "t l l")
+    st2 = v.to((kp, 1), "unpack f f")
+    v.c((st2, 1), 0, x, 3)
+    v.c(st2, 0, x, 2)
+    # (and only while the voice sounds: one never struck, or already off, takes nothing - its engines are switched
+    # off, and a message there would queue in their [vline~]s)
+    sounding = v.obj("spigot")
+    v.c(v.recv("$0-sw"), 0, sounding, 1)
+    v.c(kp, 0, sounding, 0)
+    v.c(sounding, 0, gate, 0)
     lv = v.to(gate, "t l l")
     v.c(v.ch((lv, 1), "list prepend live", "list trim"), 0, sstrike, 0)
     # the DSP off once what is left has passed (and a margin, as at the strike)

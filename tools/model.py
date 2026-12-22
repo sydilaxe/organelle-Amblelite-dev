@@ -396,7 +396,8 @@ LAYER_LABEL = {"drone": "DRONE", "sub": "SUB", "pad": "PADS", "perc1": "PERC1", 
                "perc4": "PERC4"}
 SHORT = {"drone": "Dr", "sub": "Sb", "pad": "Pd", "perc1": "P1", "perc2": "P2", "perc3": "P3", "perc4": "P4",
          "cloud": "Cl"}
-VOICES = {"drone": 1, "sub": 1, "pad": 4, "perc1": 3, "perc2": 3, "perc3": 3, "perc4": 3}
+# (the drone and sub: two voices each - a new attack takes the other, the last one's release ringing on under it)
+VOICES = {"drone": 2, "sub": 2, "pad": 4, "perc1": 3, "perc2": 3, "perc3": 3, "perc4": 3}
 
 # (a page's knob is a Param of its own, or (layer, key): another layer's slot, shown with the layer's name)
 GLOBAL_PAGES = [("MAIN", [Param("Key", 0, opts=NOTE_NAMES), Param("Tempo", 84, lo=30, hi=200),

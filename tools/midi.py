@@ -153,8 +153,8 @@ def notes(c):
             SendL("al-note", ["almlay", "almn", "almv/127"]),
             # MPE: the channel remembers its layer and voice (bend and pressure follow the note)
             If(f"{mpe} && almv > 0", [T("alchl", "almc", "almlay"),
-                                      T("alchv", "almc", "if(almlay == 2, alpj, if(almlay >= 3 && almlay <= 6, "
-                                                         "allrr[almlay - 3], 0))"),
+                                      T("alchv", "almc", "if(almlay == 0, aldvi, if(almlay == 1, alsvi, if(almlay == 2, alpj, "
+                                                         "if(almlay >= 3 && almlay <= 6, allrr[almlay - 3], 0))))"),
                                       SendL("al-bend", ["almlay", "alchv[almc]", "alchb[almc]"]),
                                       SendL("al-press", ["almlay", "alchv[almc]", "1"])])])])
     rt = c.ch(c.recv("al-note"), "route " + " ".join(str(i) for i in range(NL)))

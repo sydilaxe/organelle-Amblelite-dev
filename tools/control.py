@@ -272,6 +272,11 @@ def release_ms(L):
     return f"5*pow(4000, alpe[{S(L, None, 'Releas')}])"
 
 
+def rel_all(L, flag="0"):
+    """release both of the drone's or sub's voices (a voice that is off ignores it: voice.py)"""
+    return [SendL(f"al-{L}-g", [str(k), "0", flag]) for k in range(M.VOICES[L])]
+
+
 def drones(L):
     """whether layer L (drone, sub, pads) drones - its PLAY 2 Mode 'drone': the story's chord when you don't play,
     notes latched - or is played ('played': silent till you play it, each note by ENV)"""
@@ -296,7 +301,7 @@ def modes(c):
                 SendL("al-pad-g", ["alj", "0", "0"]), T("alpg", "alj", "0"), T("alpk", "alj", "-1")])])]
         else:
             x = LX[L]
-            rel = [If(f"al{x}hc == 0 && al{x}on", [SendL(f"al-{L}-g", ["0", "0", "0"]), V(f"al{x}on", "0")])]
+            rel = [If(f"al{x}hc == 0 && al{x}on", rel_all(L) + [V(f"al{x}on", "0")])]
         proc(c, f"al-mode-{L}", [If(f"{opt(S(L, None, 'Mode'))} != {md}", [
             V(md, opt(S(L, None, "Mode"))),
             If(f"{md} == 1", rel, [T("alusr", str(li), "0"), If(f"alrun && alin[{li}]", [Call(f"al-def-{L}")])]),
@@ -334,7 +339,7 @@ def layer_switches(c):
         if L in ("drone", "sub"):
             x = LX[L]
             proc(c, f"al-outrel-{L}", [If(f"alin[{li}] == 0 && al{x}on", [
-                SendL(f"al-{L}-g", ["0", "0", "0"]), V(f"al{x}on", "0"), V(f"al{x}k", "1")])])
+                *rel_all(L), V(f"al{x}on", "0"), V(f"al{x}k", "1")])])
             proc(c, f"al-inon-{L}", [If(f"al{x}on == 0", [
                 If(f"al{x}k", [V(f"al{x}k", "0"), If(drones(L), [V(f"al{x}tv", "0.85"), Call(f"al-mono-{L}")])],
                    [If(f"alrun && alusr[{li}] == 0", [Call(f"al-def-{L}")])])])])
@@ -384,13 +389,13 @@ def pages(c):
     proc(c, "al-latch", [If(f"allayer < {FIRST_LANE}", [T("allatch", "allayer", "1 - allatch[allayer]")]),
                          If("allatch[allayer] == 0", [Call("al-unlatch")]), Call("al-redraw")])
     proc(c, "al-unlatch", [
-        If("allayer == 0 && aldhc == 0 && aldon", [SendL("al-drone-g", ["0", "0", "0"]), V("aldon", "0")]),
-        If("allayer == 1 && alshc == 0 && alson", [SendL("al-sub-g", ["0", "0", "0"]), V("alson", "0")]),
+        If("allayer == 0 && aldhc == 0 && aldon", rel_all("drone") + [V("aldon", "0")]),
+        If("allayer == 1 && alshc == 0 && alson", rel_all("sub") + [V("alson", "0")]),
         If("allayer == 2 && alphc == 0", [Call("al-prelall")])])
     proc(c, "al-clear", [
         T("alusr", "allayer", "0"),
-        If("allayer == 0", [SendL("al-drone-g", ["0", "0", "0"]), V("aldon", "0"), V("aldhc", "0")]),
-        If("allayer == 1", [SendL("al-sub-g", ["0", "0", "0"]), V("alson", "0"), V("alshc", "0")]),
+        If("allayer == 0", rel_all("drone") + [V("aldon", "0"), V("aldhc", "0")]),
+        If("allayer == 1", rel_all("sub") + [V("alson", "0"), V("alshc", "0")]),
         If("allayer == 2", [Call("al-prelall"), V("alphc", "0")]),
         If("alrun && alin[allayer]", [Call("al-chord")]), Call("al-redraw")])
     proc(c, "al-notesmode", [V("alnotes", "1 - alnotes"), Call("al-redraw")])
@@ -536,11 +541,19 @@ def mono(c, L):
     proc(c, f"al-in-{L}-do", [If(f"{v} > 0", [
         T("alusr", str(li), "1"), V(tn, f"{n} + {octave(L)}"), V(tv, v), Call(f"al-mono-{L}"), V(hc, f"{hc} + 1")],
         [V(hc, f"max(0, {hc} - 1)"),
-         If(f"{latched(L)} == 0 && {hc} == 0 && {on}", [SendL(f"al-{L}-g", ["0", "0", "0"]), V(on, "0")])])])
+         If(f"{latched(L)} == 0 && {hc} == 0 && {on}", rel_all(L) + [V(on, "0")])])])
     ov = f"({hc} > 0 || ({latched(L)} && {on}))"
+    # (two voices, vi the one playing: every new attack takes the other - the last one let go (if still held),
+    # its release ringing on under the new, which is first set to where the last note was, so a slide still slides
+    # from it; a glide stays on the voice)
+    vi = f"al{x}vi"
+    att = f"({zone(L)} == 0 || {ov} == 0 || {on} == 0)"
     proc(c, f"al-mono-{L}", [
-        SendL(f"al-{L}-n", ["0", tn, f"if({zone(L)} == 3 || ({zone(L)} == 2 && {ov}), {glide_ms(L)}, 0)"]),
-        If(f"{zone(L)} == 0 || {ov} == 0 || {on} == 0", [SendL(f"al-{L}-g", ["0", tv, "0"]), V(on, "1")]),
+        V(f"al{x}at", att),
+        If(f"al{x}at", [If(on, [SendL(f"al-{L}-g", [vi, "0", "0"])]), V(vi, f"1 - {vi}"),
+                        SendL(f"al-{L}-n", [vi, f"alcur{li}", "0"])]),
+        SendL(f"al-{L}-n", [vi, tn, f"if({zone(L)} == 3 || ({zone(L)} == 2 && {ov}), {glide_ms(L)}, 0)"]),
+        If(f"al{x}at", [SendL(f"al-{L}-g", [vi, tv, "0"]), V(on, "1")]),
         V(f"alcur{li}", tn), Call("al-redraw")])
 
 
@@ -618,7 +631,7 @@ def transport(c):
         V("alpanicing", "1"), SendL("al-panicg", ["0", str(PANIC_MS)]),
         Arm("al-panic2", str(PANIC_MS + 50), stop="al-panicstop")])])
     proc(c, "al-panic2", [V("alpanicing", "0"), Call("al-stop"), Loop(str(NL), "alj", [T("allatch", "alj", "0")]), Call("al-prelall"),
-                          SendL("al-drone-g", ["0", "0", "0"]), SendL("al-sub-g", ["0", "0", "0"])])
+                          *rel_all("drone"), *rel_all("sub")])
     proc(c, "al-start", [If("alrun == 0", [
         Send("al-panicstop"), V("alpanicing", "0"), SendL("al-panicg", ["1", "300"]),
         V("alrun", "1"), V("altick", "-1"), V("alc24", "-1"), V("alstep", "0"), Call("al-rstart"),
@@ -629,7 +642,7 @@ def transport(c):
         If(f"{opt(sync)} == 0", [Send("al-clock", "1")]), Call("al-redraw")])])
     proc(c, "al-stop", [If("alrun", [
         V("alrun", "0"), Send("al-clock", "0"), If(f"{opt(clk)} == 1", [Send("al-midibyte", "252")]),
-        SendL("al-drone-g", ["0", "0", "0"]), SendL("al-sub-g", ["0", "0", "0"]), Call("al-prelall"),
+        *rel_all("drone"), *rel_all("sub"), Call("al-prelall"),
         V("aldon", "0"), V("alson", "0"), V("aldhc", "0"), V("alshc", "0"), V("alphc", "0"),
         Loop(str(NL), "alj", [T("alusr", "alj", "0")]), Call("al-redraw")])])
     bars = S("g", None, "Bars")
@@ -720,6 +733,7 @@ def gates(c):
     tempo = S("g", None, "Tempo")
     cms = f"60000/({num(tempo)}*24)"
     for L in ("drone", "sub", "pad"):
+        li = LAYERS.index(L)
         rc = clocks(S(L, None, "Rate"))
         gate = S(L, None, "Gate")
         acc = (f"if(((alc24/{rc} + {num(S(L, None, 'Rotate'))}) % {num(S(L, None, 'Steps'))}) == 0, 1, "
@@ -733,12 +747,15 @@ def gates(c):
             hold = [Loop("4", "alj", [If("alpg[alj]", [SendL("al-pad-g", ["alj", "0.7", "0"])])])]
         else:
             x = LX[L]
-            on = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", f"0.85*{acc}", hg])])]
-            off = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", "0", hg])])]
-            hold = [If(f"al{x}on", [SendL(f"al-{L}-g", ["0", "0.85", "0"])])]
+            # (each hit on the other voice: the last one let go, its release ringing on under the new)
+            vi = f"al{x}vi"
+            on = [If(f"al{x}on", [SendL(f"al-{L}-g", [vi, "0", hg]), V(vi, f"1 - {vi}"),
+                                  SendL(f"al-{L}-n", [vi, f"alcur{li}", "0"]),
+                                  SendL(f"al-{L}-g", [vi, f"0.85*{acc}", hg])])]
+            off = [If(f"al{x}on", [SendL(f"al-{L}-g", [vi, "0", hg])])]
+            hold = [If(f"al{x}on", [SendL(f"al-{L}-g", [vi, "0.85", "0"])])]
         # (algt: the gate open - the play view shows the layer's icon while it is, nothing between: it flashes with
         # the gate)
-        li = LAYERS.index(L)
         proc(c, f"al-gate-{L}", on + [T("algt", str(li), "1"), T("alpdf", str(li), "1"), Send("al-playdraw"),
                                       Arm(f"al-gaterel-{L}", f"pow(8000, if({hg}, alpe[{S(L, None, 'GAtk')}], "
                                                              f"alpe[{S(L, None, 'Attack')}])) + "
