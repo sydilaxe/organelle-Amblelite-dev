@@ -80,6 +80,19 @@ def main():
     check("drone glides (slide)", abs(h1 - 220) < 4 and abs(h2 - 440) < 6 and 230 < hmid < 430,
           f"{h1:.0f} -> {hmid:.0f} -> {h2:.0f} Hz")
 
+    # the drone's two voices: a second note (stopped: played by ENV, a long Releas) on the other voice, the first's
+    # release still ringing under it - both pitches at once (one voice: the first cut off by the second)
+    ev = solo("drone") + [(50, f"al-set {M.S('drone', None, 'Releas')} 0.75"),
+                          (500, "al-midi 69 100 2"), (600, "al-midi 69 0 2"), (1000, "al-midi 76 100 2")]
+    _, a = run(ev, 2)
+    x = seg(a, 1.3, 1.9).mean(axis=1)
+    sp = np.abs(np.fft.rfft(x * np.hanning(len(x))))
+    f = np.fft.rfftfreq(len(x), 1 / SR)
+    pk = lambda hz: float(sp[(f > hz - 4) & (f < hz + 4)].max())
+    r = 20 * np.log10(pk(220) / (pk(329.6) + 1e-12) + 1e-12)
+    check("drone: two voices - a release rings under the next note", r > -24,
+          f"the first note (220 Hz) {r:+.1f} dB against the second (330 Hz)")
+
     # pads: a chord played on channel 4 replaces the default and stays latched after the keys are up
     ev = solo("pad") + [START] + [(1000 + 10 * i, f"al-midi {n} 100 4") for i, n in enumerate((57, 61, 64))] + \
         [(1500 + 10 * i, f"al-midi {n} 0 4") for i, n in enumerate((57, 61, 64))]

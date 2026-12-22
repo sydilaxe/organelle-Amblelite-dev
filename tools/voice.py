@@ -70,8 +70,12 @@ def voice(L):
         gu = v.ch(v.recv(f"al-{L}-g"), "route $1", "unpack f f")
         g = v.to(gu, "t f f")
         sel = v.to((g, 0), "sel 0")
-        # release: to 0 over R, the DSP off after it
-        rel = v.to(sel, "t b b")
+        # release: to 0 over R, the DSP off after it - only while the voice sounds (the drone's and sub's two
+        # voices are both let go at once; one already off would queue the ramp in its switched-off [vline~])
+        sounding = v.obj("spigot")
+        v.c(v.recv("$0-sw"), 0, sounding, 1)
+        v.c(sel, 0, sounding, 0)
+        rel = v.to(sounding, "t b b")
         rx = v.obj(f"expr if($f2, {env_ms()['R'].format(f'alpe[{GR}]')}, {env_ms()['R'].format(f'alpe[{R}]')})")
         v.c((gu, 1), 0, rx, 1)
         v.c((rel, 0), 0, rx, 0)
