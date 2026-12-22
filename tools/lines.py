@@ -11,7 +11,7 @@ it plays the chord as 'up' does."""
 from pdlib import proc, V, T, Call, SendL, If, Loop
 import model as M
 from model import S, LANES, NOTE_LAYERS
-from control import opt, num, pick, clocks, euclid, octave
+from control import opt, num, pick, clocks, euclid, octave, PAD, PADV
 from features import MAXEV
 
 GLOBALS = dict(alnj=0, alnt=0, alnn=0, alnd=0, alnf=0, alnk=0, alnmx=0, alnmn=0, alnc=0, allmn=0, allms=0,
@@ -46,19 +46,19 @@ def counterpoint(c):
     hits = f"int(alp[{lines}]*8 + 0.5)"
     hit = f"(((alc24/{rc}) * {hits}) % 8 < {hits})"
     # the next note of the mode from alnn in the direction alnd (1 or -1)
-    step = [V("alnf", "0"), Loop("4", "alnk", [If(
+    step = [V("alnf", "0"), Loop(PADV, "alnk", [If(
         f"alnf == 0 && alsm12[{m}*12 + ((alnn + alnd*(alnk + 1) - {k}) % 12 + 12) % 12]",
         [V("alnf", "alnn + alnd*(alnk + 1)")])]), V("alnn", "if(alnf, alnf, alnn)")]
     vs = opt(voices)
     choose = [
         V("alnmx", "-1"), V("alnmn", "-1"),
-        Loop("4", "alnk", [If("alpg[alnk]", [
+        Loop(PADV, "alnk", [If("alpg[alnk]", [
             If("alnmx < 0 || alplh[alnk] > alplh[alnmx]", [V("alnmx", "alnk")]),
             If("alnmn < 0 || alplh[alnk] < alplh[alnmn]", [V("alnmn", "alnk")])])]),
         V("alnj", "-1"), V("alnc", "alc24/" + rc),
         If(f"{vs} == 0", [V("alnj", "alnmx")]), If(f"{vs} == 3", [V("alnj", "alnmn")]),
         # (inner, all: in turn - inner leaves out the top and the bass)
-        If(f"{vs} == 1 || {vs} == 2", [Loop("4", "alnk", [If(
+        If(f"{vs} == 1 || {vs} == 2", [Loop(PADV, "alnk", [If(
             f"alnj < 0 && alpg[(alnc + alnk) % 4] && ({vs} == 2 || ((alnc + alnk) % 4 != alnmx && (alnc + alnk) % 4 != alnmn))",
             [V("alnj", "(alnc + alnk) % 4")])])])]
     move = [If("alnj >= 0", [
@@ -70,7 +70,7 @@ def counterpoint(c):
                [V("alnn", "alplh[alnj]"), T("alpls", "alnj", "0")])]),
         T("alpvn", "alnj", "alnn"), SendL("al-pad-n", ["alnj", "alnn", "80"])])]
     # (the cheap test first, the pattern only on its step)
-    proc(c, "al-lines", [If(f"alrun && alin[2] && {hits} > 0 && alc24 % {rc} == 0", [If(hit, choose + move)])])
+    proc(c, "al-lines", [If(f"alrun && alin[{PAD}] && {hits} > 0 && alc24 % {rc} == 0", [If(hit, choose + move)])])
 
 
 def motifs(c):
