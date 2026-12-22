@@ -413,10 +413,11 @@ def pad_wave(s, ins, L):
 def _env(s, up, amp, att, dec, sq=True):
     """a struck envelope from the strike's [unpack f f f] (hz vel dec): peak vel x amp after att ms, then down to 0
     over dec ms (expressions; $f1 hz, $f2 vel, $f3 the layer's decay in ms). Squared: an exponential-like fall"""
-    ex = s.obj(f"expr $f2*({amp}); {dec}")
-    s.c((up, 2), 0, ex, 2)
-    s.c((up, 1), 0, ex, 1)
-    s.c((up, 0), 0, ex, 0)
+    txt = f"$f2*({amp}); {dec}"
+    ex = s.obj(f"expr {txt}")
+    for i in (2, 1, 0):         # (only the inlets the expr has: as many as its highest $f)
+        if i == 0 or any(f"$f{k}" in txt for k in range(i + 1, 10)):
+            s.c((up, i), 0, ex, i)
     pk = s.obj("pack f f")
     s.c(ex, 1, pk, 1)
     s.c(ex, 0, pk, 0)
@@ -426,14 +427,16 @@ def _env(s, up, amp, att, dec, sq=True):
     if "$f3" in dec and getattr(s, "live", None) is not None:
         # live Decay: 'live u dec' (u: how much of the decay has passed, in decays - voice.py) re-ramps the fall from
         # where it is to 0 over what is left of it at the new decay: (df - u) x dec, df this envelope's share of the
-        # layer's decay (set at the strike). A ramp from the current value: no step, no click
+        # layer's decay (set at the strike). A ramp from the current value: no step. At least 25 ms - the upper
+        # partials' shares are small, and a Decay turned down left them a few ms: a click - and sent even when this
+        # envelope's share has passed, so it is surely down before the voice switches off
         df = s.obj(f"expr ({dec})/max($f3, 1)")
         for i in (2, 1, 0):
             s.c((up, i), 0, df, i)
-        lx = s.obj("expr ($f3 - $f1)*$f2")
+        lx = s.obj("expr max(25, ($f3 - $f1)*$f2)")
         s.c(df, 0, lx, 2)
         s.c(s.live, 0, lx, 0)
-        s.c(s.m(s.to(lx, "moses 1"), "0 $1", ao=1), 0, e, 0)
+        s.c(s.m(lx, "0 $1"), 0, e, 0)
     return mul(s, e, e) if sq else e
 
 

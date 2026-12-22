@@ -138,7 +138,9 @@ def _grains(c, k):
         c.c(ph, 0, dirn, 1)
         dr = c.ch(sub(c, dirn, revt), "*~ -1e+06", "clip~ -1 1")
         pan = c.obj("samphold~")
-        c.c(c.ch(mul(c, c.obj("noise~"), spread), "*~ 0.5", "+~ 0.5"), 0, pan, 0)
+        # (its place: drawn toward the sides - the noise pushed out and clipped, about a third of the grains at the
+        # edge of Spread - so the cloud opens wide rather than gathering in the middle)
+        c.c(c.ch(mul(c, c.ch(c.obj("noise~"), "*~ 1.6", "clip~ -1 1"), spread), "*~ 0.5", "+~ 0.5"), 0, pan, 0)
         c.c(ph, 0, pan, 1)
         ratio = mul(c, c.ch(c.recv(f"al-cg{k}"), "pack f 60", "line~"), dr)
         # the read point: back by pos, moving (1 - ratio) ms each ms of the grain; kept at least 2 ms back
@@ -171,7 +173,9 @@ def _rhythm(c, k):
     up in 3 ms and down over the grain, placed between the sides"""
     c.comment("rhythm: grain voices a level, struck in time (rhythm_clock), scattered off it by Jitter")
     gain = engine_switch(c, k)
-    L, R = c.obj("*~ 0.5"), c.obj("*~ 0.5")
+    # (x1: its grains are short and apart - at 0.5 the rhythm sat 20 dB under the layer it grains, 10 under the
+    # grains engine; its peaks stay well clear of the limit)
+    L, R = c.obj("*~ 1"), c.obj("*~ 1")
     for j in range(RH_LEVELS):
         # (the grain after its delay, then to the next voice of the level)
         pp = c.ch(c.recv(f"al-rg{j}"), "pipe f f f 0")
@@ -220,19 +224,24 @@ def rhythm_clock(c):
         stp = f"max(3, int({base}/{2 ** j}))"
         rot = f"int(alp[{RH('Morph')}]*{RH_STEPS - 1}*{1 + j * 0.75} + 0.5)"
         pos = f"((int(alc24/{stp}) + {rot}) % {RH_STEPS})"
+        # (random(0, 1000)/1000.0: a float divisor - expr divides two integers as integers, and /1000 was always 0:
+        # no jitter, every grain in one place)
         # (a grain: its read point Scan back plus Jitter, its length Size of the step, its place (Spread), and how
         # late it starts - Jitter scatters it up to half a step off the beat; with Jitter, now and then a second
         # grain anywhere in the step: the pattern dissolves into a spray around it)
         sms = f"{stp}*60000/({num(tempo)}*24)"
         jit = f"alp[{RH('Jitter')}]"
+        # (its place: each grain of a level on the other side from the last - ping-pong - at a random depth
+        # between half and all of Spread: wide, and moving)
+        side = f"alrp{j}"
         grain = lambda late: SendL(f"al-rg{j}", [
-            f"min({BUF_MS - 2300}, 20 + alp[{RH('Scan')}]*{BUF_MS - 2600} + random(0, 1000)/1000*{jit}*2000)",
+            f"min({BUF_MS - 2300}, 20 + alp[{RH('Scan')}]*{BUF_MS - 2600} + random(0, 1000)/1000.0*{jit}*2000)",
             f"max(10, alp[{RH('Size')}]*{sms} - 3)",
-            f"0.5 + (random(0, 1000)/1000 - 0.5)*alp[{RH('Spread')}]", late])
+            f"0.5 + if({side}, 0.5, -0.5)*alp[{RH('Spread')}]*(0.5 + random(0, 1000)/2000.0)", late])
         steps.append(If(f"alp[{RH('Cascad')}]*{RH_LEVELS} >= {j} - 0.001 && alc24 % {stp} == 0 && "
                         f"({pos}*{hits}) % {RH_STEPS} < {hits}", [
-            grain(f"random(0, 1000)/1000*{jit}*{jit}*0.5*{sms}"),
-            If(f"random(0, 1000)/1000 < {jit}*0.6", [grain(f"random(0, 1000)/1000*{sms}")])]))
+            V(side, f"1 - {side}"), grain(f"random(0, 1000)/1000.0*{jit}*{jit}*0.5*{sms}"),
+            If(f"random(0, 1000)/1000.0 < {jit}*0.6", [V(side, f"1 - {side}"), grain(f"random(0, 1000)/1000.0*{sms}")])]))
     eng = S("cloud", None, "Engine")
     proc(c, "al-crhythm", [If(f"alrun && alclin && min({len(ENGS) - 1}, int(alp[{eng}]*{len(ENGS)})) == "
                               f"{ENGS.index('rhythm')}", steps)])

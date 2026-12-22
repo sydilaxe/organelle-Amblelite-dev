@@ -80,6 +80,16 @@ def main():
     check("drone glides (slide)", abs(h1 - 220) < 4 and abs(h2 - 440) < 6 and 230 < hmid < 430,
           f"{h1:.0f} -> {hmid:.0f} -> {h2:.0f} Hz")
 
+    # the cloud's rhythm: Jitter scatters each grain's read point and timing (random() with a float divisor - /1000
+    # of an integer was 0), and its grains ping-pong between the sides
+    dr_cl = [(60 + i, f"al-inset {i} {1 if o in ('drone', 'cloud') else 0}") for i, o in enumerate(M.LAYERS)]
+    log, _ = H.run(dr_cl + [(70, f"al-set {M.S('cloud', None, 'Engine')} {M.engine_value('cloud', 'rhythm')}"), START], 3,
+                   d=d, keep=True, prints=("al-rg0", "al-rg1", "al-rg2"))
+    rg = [[float(v) for v in l.split(": ")[1].split()] for l in log.splitlines() if l.startswith("al-rg")]
+    poss, pans = {round(g[0]) for g in rg}, [g[2] for g in rg]
+    check("cloud rhythm: Jitter scatters the grains, they ping-pong", len(rg) > 8 and len(poss) > len(rg) // 2 and
+          min(pans) < 0.3 and max(pans) > 0.7, f"{len(rg)} grains, {len(poss)} read points, pans {min(pans):.2f} .. {max(pans):.2f}")
+
     # the drone's two voices: a second note (stopped: played by ENV, a long Releas) on the other voice, the first's
     # release still ringing under it - both pitches at once (one voice: the first cut off by the second)
     ev = solo("drone") + [(50, f"al-set {M.S('drone', None, 'Releas')} 0.75"),
@@ -293,11 +303,15 @@ def main():
                               (21, f"al-set {M.S('perc1', None, 'Decay')} 0.9"), (22, f"al-set {M.S('perc1', None, 'Evolve')} 0"),
                               (500, "al-midi 69 100 1"), (900, f"al-set {M.S('perc1', None, 'Decay')} {move}")]
         _, a = run(ev, 2.6)
-        return H.rms_db(seg(a, 1.4, 1.6)), H.rms_db(seg(a, 2.3, 2.5)), np.abs(np.diff(seg(a, 0.5, 2.5).mean(axis=1), 2)).max()
+        return (H.rms_db(seg(a, 1.4, 1.6)), H.rms_db(seg(a, 2.3, 2.5)), np.abs(np.diff(seg(a, 0.5, 2.5).mean(axis=1), 2)).max(),
+                H.rms_db(seg(a, 0.91, 0.93)) - H.rms_db(seg(a, 0.87, 0.89)))
     sh, lo = bowl_dec(0.2), bowl_dec(1.0)
+    # (and not cut dead at the move: what is left of the new decay still sounds - its u once came out divided by the
+    # new decay, the hit ended at once)
     check("live Decay: turned down, a ringing hit falls away (no click); up, it rings on",
-          sh[0] < -80 and lo[1] > -45 and sh[2] < 0.03,
-          f"0.5 s after: {sh[0]:.1f} dB (down), {lo[1]:.1f} dB 1.4 s after (up); largest step {sh[2]:.4f}")
+          sh[0] < -80 and lo[1] > -45 and sh[2] < 0.03 and sh[3] > -6,
+          f"0.5 s after: {sh[0]:.1f} dB (down), {lo[1]:.1f} dB 1.4 s after (up); largest step {sh[2]:.4f}; "
+          f"just after the move {sh[3]:+.1f} dB")
 
     # live Release: the pads released (Stop) with a long release, then the release shortened / lengthened
     def pad_rel(move):
