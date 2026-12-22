@@ -227,33 +227,6 @@ def pad_string(s, ins, L):
     return outs[0], outs[1]
 
 
-def pad_choir(s, ins, L):
-    """a glottal source (narrow pulses: Bright) and a little breath through two formants that wander through nine
-    vowels; the right side sings its own vowel a little apart, a hair sharp (Amble's choir)"""
-    f, env, note = ins
-    P = lambda n: S("pad", "choir", n)
-    vtab = "$0-pcv"
-    _vowel_tables(s, vtab)
-    cm = s.sub(_choir_mod(P, vtab), 20, 200)
-    expo = cx(s, [P("Bright")], f"12 - 8*{a(P('Bright'))}")
-    br = mul(s, s.ch(s.obj("noise~"), "hip~ 300"), s.to(prm(s, P("Breath")), "*~ 0.25"))
-    outs = []
-    for side in (0, 1):
-        ph = s.ch(mul(s, f, (cm, 3 * side)), "phasor~", "-~ 0.5", "*~ 2", "abs~")
-        src = s.obj("pow~")
-        s.c(ph, 0, src, 0)
-        s.c(expo, 0, src, 1)
-        x = add(s, s.to(src, "hip~ 60"), br)
-        sm = s.obj("*~ 1")
-        for j, (q, g) in enumerate(((7, 1.0), (10, 0.6))):
-            v = s.obj(f"vcf~ {q}")
-            s.c(x, 0, v, 0)
-            s.c((cm, 3 * side + 1 + j), 0, v, 1)
-            s.c(s.to(v, f"*~ {g}"), 0, sm, 0)
-        outs.append(s.to(sm, "*~ 2.0"))
-    return outs[0], outs[1]
-
-
 def pad_vosim(s, ins, L):
     """VOSIM: each period, a train of three sin-squared pulses at a formant, each weaker by Decay - vowel-like,
     a little nasal; the formant sweeps slowly, the right side's higher by Spread (Amble's vosim, plain arithmetic)"""

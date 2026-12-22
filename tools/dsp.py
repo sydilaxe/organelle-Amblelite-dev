@@ -102,32 +102,6 @@ def out(s, L, R, g):
 
 
 # ---- band-limited oscillator shapes (polyBLEP): stateless, so they fit in one [expr~] from a phase and dt = f/sr
-def blep(t, dt):
-    """the polyBLEP residual at phase t (0..1) with step dt"""
-    return (f"(if({t} < {dt}, ({t})/({dt})*2 - (({t})/({dt}))*(({t})/({dt})) - 1, "
-            f"if({t} > 1 - {dt}, ((({t}) - 1)/({dt}))*((({t}) - 1)/({dt})) + 2*(({t}) - 1)/({dt}) + 1, 0)))")
-
-
-def saw_expr(t="$v1", dt="$v2"):
-    return f"2*{t} - 1 - {blep(t, dt)}"
-
-
-def pulse_expr(t="$v1", dt="$v2", w="$v3"):
-    """a pulse of width w (0..1): +1 for t < w; the edges at 0 and w smoothed"""
-    t2 = f"fmod({t} + 1 - {w}, 1)"
-    return f"if({t} < {w}, 1, -1) + {blep(t, dt)} - {blep(t2, dt)}"
-
-
-def dt_of(c, f):
-    """dt = f / sr as a signal (from freq~)"""
-    sr = c.obj("samplerate~")
-    c.c(c.obj("loadbang"), 0, sr, 0)
-    d = c.obj("/~ 44100")
-    c.c(f, 0, d, 0)
-    c.c(sr, 0, d, 1)
-    return d
-
-
 def span(c, sig, pos):
     """equal-power pan: sig at pos (signal or float, 0 left .. 1 right) -> (L, R)"""
     q = c.to(pos, "*~ 0.25")
