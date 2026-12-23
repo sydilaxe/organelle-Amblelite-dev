@@ -310,10 +310,14 @@ def build(c):
                                    f"/oled/gPrintln 3 0 {INFO_Y} 8 1 bar $1.$2")]),
          SendL(OSC, [" + ".join(f"alin[{li}]" for li in range(len(LAYERS))),
                      " + ".join(f"(allps[{li}] >= 1 && allps[{li}] <= 3)" for li in range(len(M.NOTE_LAYERS)))],
-               f"/oled/gPrintln 3 62 {INFO_Y} 8 1 in$1 loop$2"),
+               f"/oled/gPrintln 3 62 {INFO_Y} 8 1 in $1 loop $2"),
+         # (the downbeat tall, beats 2-4 short, centred on it: where the bar starts, at a glance; a pixel under
+         # the info line's descenders)
          Loop("4", "alri", [If("alrun && altick >= 0 && int(altick/8) % 4 == alri",
-                               [SendL(OSC, ["alri*32"], f"/oled/gFillArea 3 $1 {ROAD_Y} 30 {ROAD_H} 1")],
-                               [SendL(OSC, ["alri*32"], f"/oled/gBox 3 $1 {ROAD_Y} 30 {ROAD_H} 1")])])])]
+                               [SendL(OSC, ["alri*32", f"{ROAD_Y + 1} + 2*(alri > 0)", "6 - 3*(alri > 0)"],
+                                      "/oled/gFillArea 3 $1 $2 30 $3 1")],
+                               [SendL(OSC, ["alri*32", f"{ROAD_Y + 1} + 2*(alri > 0)", "6 - 3*(alri > 0)"],
+                                      "/oled/gBox 3 $1 $2 30 $3 1")])])])]
     play += road_steps
     zones(c, road_steps)
     # the MIDI-in light: a small square at the bottom right, on while a MIDI note is held (and 150 ms after each)
