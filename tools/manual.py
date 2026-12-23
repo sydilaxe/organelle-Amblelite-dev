@@ -672,7 +672,7 @@ def story():
                         "chord now and next. With a roadmap: the section (n / count), the time left counting down "
                         "and the piece's whole length, and the roadmap as a strip - a box a section, as wide as its "
                         "bars, the playing one filled, a playhead moving through it. Without one: the bar and beat, how many "
-                        "layers are in and loops going, and the bar's four beats as a strip, the playing one filled. "
+                        "layers are in and loops going, and the bar's four beats as a strip - the first one tall, so you see where the bar starts - the playing one filled. "
                         "Then a sign a layer, filled when "
                         "it is in, an outline when out: the drone a triangle, the sub a wave, the pads a figure of "
                         "eight, the lanes a ring (bigger when in) with its stone, the dot, lit as it plays, the cloud a square; under each its letter (the shown "
